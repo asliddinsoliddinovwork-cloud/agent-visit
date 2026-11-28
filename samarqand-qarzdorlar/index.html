@@ -79,8 +79,9 @@ function img(p,r){return `<img loading="lazy" src="${p.p}" style="${r?`transform
 function show(i){
  cur=i;const r=R[i],v=r.v;
  const G=[["Qarz","q",[3,4,5,6,7,8,9]],["To'lov","t",[10,11,12,13,14]],["Savdo","s",[15,16,17]]];
+ const OY=["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentyabr","Oktyabr","Noyabr","Dekabr"], oy=d=>{if(!d)return"—";const p=String(d).split(".");return p.length===3?OY[+p[1]-1]+" "+p[2]:d};
  const x=r.x, m=n=>n==null?"—":Math.round(n).toLocaleString("ru-RU"), pc=n=>n==null?"—":Math.round(n*100)+"%";
- const top=[["To'lov / savdo ($)",fmt(v[19],19)||"—",cls(v[19]),""],["To'lov / savdo Cable",fmt(v[20],20)||"—",cls(v[20]),""],["Umumiy qarz ($)",m(x.q),"","Cable 12 000 kurs bilan"],["Yillik to'lov ($)",m(x.t),"","Cable 12 000 kurs bilan"],["Yillik savdo ($)",m(x.s),"","Cable 12 000 kurs bilan"],["Oxirgi savdo oyi",v[15]||"—","",""],["Klient ochilgan sana",v[18]||"—","",""]];
+ const top=[["To'lov / savdo ($)",fmt(v[19],19)||"—",cls(v[19]),""],["To'lov / savdo Cable",fmt(v[20],20)||"—",cls(v[20]),""],["Umumiy qarz ($)",m(x.q),"","Cable 12 000 kurs bilan"],["Yillik to'lov ($)",m(x.t),"","Cable 12 000 kurs bilan"],["Yillik savdo ($)",m(x.s),"","Cable 12 000 kurs bilan"],["Oxirgi savdo oyi",v[15]||"—","",""],["Ochilgan oy",oy(v[18]),"",""]];
  const ph=r.ph;lbList=ph;
  document.getElementById("card").innerHTML=`<div class="top"><h2>${v[2]??""}</h2><span class="code">${v[1]} · ${v[0]}</span></div>
  <div class="grp g-k topk"><h4>Ko'rsatkichlar</h4><div class="kpis">${top.map(([a,b,c,d])=>`<div class="kpi big ${c}"><span>${a}</span><b>${b}</b>${d?`<i>${d}</i>`:""}</div>`).join("")}</div></div>
