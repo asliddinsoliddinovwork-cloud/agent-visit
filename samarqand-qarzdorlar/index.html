@@ -80,9 +80,9 @@ function show(i){
  cur=i;const r=R[i],v=r.v;
  const G=[["Qarz","q",[3,4,5,6,7,8,9]],["To'lov","t",[10,11,12,13,14]],["Savdo","s",[15,16,17]]];
  const x=r.x, m=n=>n==null?"—":Math.round(n).toLocaleString("ru-RU"), pc=n=>n==null?"—":Math.round(n*100)+"%";
- const top=[["To'lov / savdo ($)",fmt(v[19],19)||"—",cls(v[19]),""],["To'lov / savdo Cable",fmt(v[20],20)||"—",cls(v[20]),""],["Umumiy qarz ($)",m(x.q),"","Cable 12 000 kurs bilan"],["Yillik to'lov ($)",m(x.t),"","Cable 12 000 kurs bilan"],["Yillik savdo ($)",m(x.s),"","Cable 12 000 kurs bilan"]];
+ const top=[["To'lov / savdo ($)",fmt(v[19],19)||"—",cls(v[19]),""],["To'lov / savdo Cable",fmt(v[20],20)||"—",cls(v[20]),""],["Umumiy qarz ($)",m(x.q),"","Cable 12 000 kurs bilan"],["Yillik to'lov ($)",m(x.t),"","Cable 12 000 kurs bilan"],["Yillik savdo ($)",m(x.s),"","Cable 12 000 kurs bilan"],["Oxirgi savdo oyi",v[15]||"—","",""],["Klient ochilgan sana",v[18]||"—","",""]];
  const ph=r.ph;lbList=ph;
- document.getElementById("card").innerHTML=`<div class="top"><h2>${v[2]??""}</h2><span class="code">${v[1]} · ${v[0]}${v[18]?" · ochilgan "+v[18]:""}</span></div>
+ document.getElementById("card").innerHTML=`<div class="top"><h2>${v[2]??""}</h2><span class="code">${v[1]} · ${v[0]}</span></div>
  <div class="grp g-k topk"><h4>Ko'rsatkichlar</h4><div class="kpis">${top.map(([a,b,c,d])=>`<div class="kpi big ${c}"><span>${a}</span><b>${b}</b>${d?`<i>${d}</i>`:""}</div>`).join("")}</div></div>
  <div class="groups">${G.map(([t,c,ks])=>`<div class="grp g-${c}"><h4>${t}</h4><div class="kpis">${ks.map(i=>`<div class="kpi ${i===8?"main":i===9?"wide":""}"><span>${H[i]}</span><b>${fmt(v[i],i)||"—"}</b></div>`).join("")}</div></div>`).join("")}</div>
  <h3 style="margin:8px 0">Rasmlar (${ph.length})</h3>
