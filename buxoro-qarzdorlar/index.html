@@ -65,7 +65,7 @@ const D={"h": ["Filial", "Klient kodi", "Klient nomi", "Dusel ($)", "Veral ($)",
 const H=D.h, R=D.rows;
 const NA=`<span class="na">2026 yilda aniqlanmadi</span>`,NAI=[10,11,12,13,14,15,16,17,19,20];
 const fmt=(x,i)=>{if(NAI.includes(i)&&(x===null||x===undefined||x===""||(x===0&&i<19)))return NA;if(x===null||x===undefined||x==="")return"";if(typeof x==="number"){if(i===19||i===20)return Math.round(x*100)+"%";if(i===8)return x.toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});return x===0?"-":Math.round(x).toLocaleString("ru-RU")}return String(x)};
-const cls=x=>typeof x!=="number"?"":x>=1?"grn":x<0.25?"red":x<0.5?"yel":"";
+const cls=x=>typeof x!=="number"?"":x>=0.8?"grn":x<0.25?"red":x<0.5?"yel":"";
 const LIST=[1,2,8,9,10,15,19,20];  // jadval ustunlari
 let sortI=8,sortD=-1,cur=-1,lbList=[],lbI=0;
 document.getElementById("th").innerHTML="<tr><th>#</th>"+LIST.map(i=>`<th data-i="${i}">${H[i]}</th>`).join("")+"<th data-i='ph'>Rasm</th></tr>";
@@ -102,18 +102,18 @@ document.getElementById("prev").onclick=e=>{e.stopPropagation();openLb(lbI-1)};
 document.getElementById("next").onclick=e=>{e.stopPropagation();openLb(lbI+1)};
 document.getElementById("lb").onclick=()=>document.getElementById("lb").style.display="none";
 document.addEventListener("keydown",e=>{if(document.getElementById("lb").style.display!=="flex")return;if(e.key==="Escape")document.getElementById("lb").style.display="none";if(e.key==="ArrowLeft")openLb(lbI-1);if(e.key==="ArrowRight")openLb(lbI+1)});
-// bitta valyuta past bo'lsa ham, jami (Cable 12 000 kurs) to'lov/savdo >= 50% bo'lsa qizil/sariq qilinmaydi
-function rc(r,i){const c=cls(r.v[i]);if((c==="red"||c==="yel")&&r.x.ts!=null&&r.x.ts>=0.5)return "";return c}
+// har valyuta o'z foizi bo'yicha alohida ranglanadi (Asliddin, 29.11): >=80% yashil, 50-80% rangsiz, 25-50% sariq, <25% qizil
+function rc(r,i){return cls(r.v[i])}
 function renderSum(){
  const n=x=>typeof x==="number"?x:0, S=i=>R.reduce((a,r)=>a+n(r.v[i]),0), mm=x=>Math.round(x).toLocaleString("ru-RU");
  const q=R.reduce((a,r)=>a+r.x.q,0),t=R.reduce((a,r)=>a+r.x.t,0),s=R.reduce((a,r)=>a+r.x.s,0);
  const ph=R.filter(r=>r.ph.length).length, not=R.filter(r=>!(r.x.t>0)).length, nos=R.filter(r=>!(r.x.s>0)).length;
- const band=R.reduce((a,r)=>{const z=r.x.ts;if(z==null)a.na++;else if(z>=1)a.g++;else if(z<0.25)a.r++;else if(z<0.5)a.y++;else a.o++;return a},{g:0,o:0,y:0,r:0,na:0});
+ const band=R.reduce((a,r)=>{const z=r.x.ts;if(z==null)a.na++;else if(z>=0.8)a.g++;else if(z<0.25)a.r++;else if(z<0.5)a.y++;else a.o++;return a},{g:0,o:0,y:0,r:0,na:0});
  const T=(a,b,c="",d="")=>`<div class="kpi ${c}"><span>${a}</span><b>${b}</b>${d?`<i>${d}</i>`:""}</div>`;
  document.getElementById("sum").innerHTML=`<h4>Viloyat bo'yicha umumiy statistika</h4>
  <div class="kpis">${T("Klientlar",R.length,"",`rasmli: ${ph}`)}${T("Umumiy qarz ($)",mm(q),"","Cable 12 000 kurs bilan")}${T("Yillik to'lov ($)",mm(t),"","Cable 12 000 kurs bilan")}${T("Yillik savdo ($)",mm(s),"","Cable 12 000 kurs bilan")}${T("To'lov / savdo",s?Math.round(t/s*100)+"%":"—",s?cls(t/s):"","jami, Cable bilan")}${T("2026 da to'lovi yo'q",not,"",`savdosi yo'q: ${nos}`)}</div>
  <div class="kpis">${T("Dusel qarz ($)",mm(S(3)))}${T("Veral qarz ($)",mm(S(4)))}${T("Tools qarz ($)",mm(S(5)))}${T("Ockean qarz ($)",mm(S(6)))}${T("Cable qarz (so'm)",mm(S(7)))}</div>
- <div class="bands"><span class="b grn">≥100%: ${band.g}</span><span class="b">50–100%: ${band.o}</span><span class="b yel">25–50%: ${band.y}</span><span class="b red">&lt;25%: ${band.r}</span><span class="b">savdo yo'q: ${band.na}</span><span class="bl">klientlar soni, jami to'lov/savdo bo'yicha</span></div>`;
+ <div class="bands"><span class="b grn">≥80%: ${band.g}</span><span class="b">50–80%: ${band.o}</span><span class="b yel">25–50%: ${band.y}</span><span class="b red">&lt;25%: ${band.r}</span><span class="b">savdo yo'q: ${band.na}</span><span class="bl">klientlar soni, jami to'lov/savdo bo'yicha</span></div>`;
 }
 renderSum();
 document.getElementById("q").oninput=render;document.getElementById("onlyph").onchange=render;
