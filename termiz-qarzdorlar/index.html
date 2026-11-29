@@ -44,6 +44,7 @@ tr:hover td{background:#f0f5ff;cursor:pointer}tr.sel td{background:#dce8ff}
 .sum{background:var(--card);border-radius:12px;box-shadow:0 1px 4px #0001;padding:14px 18px;margin-bottom:18px;border-top:4px solid var(--acc)}
 .sum h4{margin:0 0 10px;color:var(--acc);font-size:14px;text-transform:uppercase;letter-spacing:.04em}.sum .kpis{margin:0 0 8px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .sum .kpi b{font-size:20px}.bands{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px}.bands .b{border:1px solid var(--line);border-radius:6px;padding:3px 8px}.bands .bl{color:var(--mut);font-size:12px}
+.back{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;margin-bottom:10px;cursor:pointer;font-size:13px;color:var(--acc)}
 @media(max-width:600px){header{position:static}}
 .reg{display:flex;gap:4px;flex-wrap:wrap}.reg a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;background:#ffffff1f;font-size:13px}.reg a.on{background:#fff;color:var(--acc);font-weight:600}
 .red{background:var(--red)}.yel{background:var(--yel)}.grn{background:var(--grn)}
@@ -116,6 +117,13 @@ function renderSum(){
  <div class="bands"><span class="b grn">≥80%: ${band.g}</span><span class="b">50–80%: ${band.o}</span><span class="b yel">25–50%: ${band.y}</span><span class="b red">&lt;25%: ${band.r}</span><span class="b">savdo yo'q: ${band.na}</span><span class="bl">klientlar soni, jami to'lov/savdo bo'yicha</span></div>`;
 }
 renderSum();
+// klient tanlanganda umumiy statistika yashiriladi; qidiruv tozalansa yoki tugma bosilsa qaytadi
+const EMPTY=document.getElementById("card").innerHTML;
+function backToSum(){cur=-1;document.getElementById("sum").style.display="";document.getElementById("card").innerHTML=EMPTY;document.getElementById("q").value="";render()}
+const _show=show;
+show=function(i){_show(i);document.getElementById("sum").style.display="none";
+ document.getElementById("card").insertAdjacentHTML("afterbegin",'<button class="back" onclick="backToSum()">← Viloyat statistikasiga qaytish</button>')};
+document.getElementById("q").addEventListener("input",e=>{if(!e.target.value.trim())backToSum()});
 document.getElementById("q").oninput=render;document.getElementById("onlyph").onchange=render;
 render();
 </script></body></html>
