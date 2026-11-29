@@ -93,7 +93,7 @@ function show(i){
  <div class="grp g-k topk"><h4>Ko'rsatkichlar</h4><div class="kpis">${top.map(([a,b,c,d])=>`<div class="kpi big ${c}"><span>${a}</span><b>${b}</b>${d?`<i>${d}</i>`:""}</div>`).join("")}</div></div>
  <div class="groups">${G.map(([t,c,ks])=>`<div class="grp g-${c}"><h4>${t}</h4><div class="kpis">${ks.map(i=>`<div class="kpi ${i===8?"main":i===9?"wide":""}"><span>${H[i]}</span><b>${fmt(v[i],i)||"—"}</b></div>`).join("")}</div></div>`).join("")}</div>
  <h3 style="margin:8px 0">Rasmlar (${ph.length})</h3>
- ${ph.length?`<div class="gal">${ph.map((p,j)=>`<figure data-j="${j}">${img(p,p.r)}<figcaption>${p.d}</figcaption></figure>`).join("")}</div>`:`<div class="empty">Bu klient uchun Excel faylda rasm yo'q.</div>`}`;
+ ${ph.length?`<div class="gal">${ph.map((p,j)=>`<figure data-j="${j}">${img(p,p.r)}<figcaption>${p.d}</figcaption></figure>`).join("")}</div>`:`<div class="empty"><b>Rasm yo'q:</b> tashrif bo'lmagan yoki do'kon yopiq bo'lgan.</div>`}`;
  document.querySelectorAll(".gal figure").forEach(f=>f.onclick=()=>openLb(+f.dataset.j));
  document.querySelectorAll("#tb tr").forEach(t=>t.classList.toggle("sel",+t.dataset.i===i));
 }
@@ -111,7 +111,7 @@ function renderSum(){
  const band=R.reduce((a,r)=>{const z=r.x.ts;if(z==null)a.na++;else if(z>=0.8)a.g++;else if(z<0.25)a.r++;else if(z<0.5)a.y++;else a.o++;return a},{g:0,o:0,y:0,r:0,na:0});
  const T=(a,b,c="",d="")=>`<div class="kpi ${c}"><span>${a}</span><b>${b}</b>${d?`<i>${d}</i>`:""}</div>`;
  document.getElementById("sum").innerHTML=`<h4>Viloyat bo'yicha umumiy statistika</h4>
- <div class="kpis">${T("Klientlar",R.length,"",`rasmli: ${ph}`)}${T("Umumiy qarz ($)",mm(q),"","Cable 12 000 kurs bilan")}${T("Yillik to'lov ($)",mm(t),"","Cable 12 000 kurs bilan")}${T("Yillik savdo ($)",mm(s),"","Cable 12 000 kurs bilan")}${T("To'lov / savdo",s?Math.round(t/s*100)+"%":"—",s?cls(t/s):"","jami, Cable bilan")}${T("2026 da to'lovi yo'q",not,"",`savdosi yo'q: ${nos}`)}</div>
+ <div class="kpis">${T("Klientlar",R.length,"",`rasmli: ${ph} · rasmsiz (tashrif yo\'q / yopiq): ${R.length-ph}`)}${T("Umumiy qarz ($)",mm(q),"","Cable 12 000 kurs bilan")}${T("Yillik to'lov ($)",mm(t),"","Cable 12 000 kurs bilan")}${T("Yillik savdo ($)",mm(s),"","Cable 12 000 kurs bilan")}${T("To'lov / savdo",s?Math.round(t/s*100)+"%":"—",s?cls(t/s):"","jami, Cable bilan")}${T("2026 da to'lovi yo'q",not,"",`savdosi yo'q: ${nos}`)}</div>
  <div class="kpis">${T("Dusel qarz ($)",mm(S(3)))}${T("Veral qarz ($)",mm(S(4)))}${T("Tools qarz ($)",mm(S(5)))}${T("Ockean qarz ($)",mm(S(6)))}${T("Cable qarz (so'm)",mm(S(7)))}</div>
  <div class="bands"><span class="b grn">≥80%: ${band.g}</span><span class="b">50–80%: ${band.o}</span><span class="b yel">25–50%: ${band.y}</span><span class="b red">&lt;25%: ${band.r}</span><span class="b">savdo yo'q: ${band.na}</span><span class="bl">klientlar soni, jami to'lov/savdo bo'yicha</span></div>`;
 }
