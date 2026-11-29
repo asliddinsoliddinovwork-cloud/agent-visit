@@ -41,17 +41,19 @@ tr:hover td{background:#f0f5ff;cursor:pointer}tr.sel td{background:#dce8ff}
 .grp .kpi{background:#fff}.grp .kpi.grn{background:var(--grn)}.grp .kpi.yel{background:var(--yel)}.grp .kpi.red{background:var(--red)}.kpi.main{grid-column:1/-1;border-color:var(--c)}.kpi.wide{grid-column:1/-1}.kpi.main b{font-size:20px;color:var(--c)}
 .topk{margin-top:14px}.topk .kpis{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .kpi.big b{font-size:22px}.na{font-size:13px;font-weight:500;color:#9a6b00;font-style:italic}.kpi i{display:block;font-style:normal;font-size:11px;color:var(--mut)}
+@media(max-width:600px){header{position:static}}
+.reg{display:flex;gap:4px;flex-wrap:wrap}.reg a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;background:#ffffff1f;font-size:13px}.reg a.on{background:#fff;color:var(--acc);font-weight:600}
 .red{background:var(--red)}.yel{background:var(--yel)}.grn{background:var(--grn)}
 </style></head><body>
 <header><h1>Samarqand qarzdor klientlar</h1>
-<input id="q" placeholder="Qidirish: klient kodi yoki nomi (masalan SMQ0304 yoki steel)" autofocus>
+<nav class="reg"><a href="../samarqand-qarzdorlar/" class="on">Samarqand</a><a href="../andijon-qarzdorlar/" class="">Andijon</a><a href="../buxoro-qarzdorlar/" class="">Buxoro</a><a href="../termiz-qarzdorlar/" class="">Termiz</a></nav><input id="q" placeholder="Qidirish: klient kodi yoki nomi " autofocus>
 <label><input type="checkbox" id="onlyph"> Faqat rasmlilar</label>
 <span class="stats" id="stats"></span></header>
 <main>
 <section id="card"><div class="empty">Klientni tanlash uchun yuqorida qidiring yoki pastdagi ro'yxatdan bosing.</div></section>
 <h3 style="margin:6px 2px 8px">Klientlar ro'yxati</h3>
 <div class="tblwrap"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
-<p class="ph">Manba: <code>Qarzdor klientlar Samarqand (rasm).xlsx</code>, 28.11.2026 holati.</p>
+<p class="ph">Manba: <code>Qarzdor klientlar Samarqand (rasm).xlsx</code>.</p>
 </main>
 <div id="lb"><button id="prev">‹</button><img id="lbimg" alt=""><button id="next">›</button><div class="cap" id="lbcap"></div></div>
 <script>
