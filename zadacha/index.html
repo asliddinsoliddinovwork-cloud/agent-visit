@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dekabr zadacha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fa;--card:#fff;--line:#e5e9f0;--line2:#eef1f6;--ink:#0f172a;--tx:#475569;--mut:#64748b;--mut2:#94a3b8;
+  --acc:#4f46e5;--acc6:#4338ca;--acc50:#eef2ff;--acc100:#e0e7ff;
+  --grn:#059669;--grnbg:#d1fae5;--amb:#b45309;--ambbg:#fef3c7;--red:#dc2626;--redbg:#fee2e2;--sky:#0369a1;--skybg:#e0f2fe;
+  --sh:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.06);--r:12px
+}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--acc)}
+.hide{display:none!important}
+/* ---- kirish ---- */
+#login{min-height:100vh;display:grid;place-items:center;padding:16px;background:radial-gradient(1100px 560px at 10% -10%,#e0e7ff 0,transparent 60%),radial-gradient(900px 500px at 110% 110%,#ede9fe 0,transparent 55%),var(--bg)}
+.lbox{width:100%;max-width:380px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:30px 26px}
+.brand{display:flex;gap:.7rem;align-items:center;margin-bottom:1.4rem}
+.mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;display:grid;place-items:center;font-weight:700}
+.brand b{display:block;color:var(--ink);font-size:1.1rem}.brand small{color:var(--mut);font-size:.8rem}
+.lbox label{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;font-weight:600;color:var(--mut);margin:0 0 .4rem}
+.lbox input[type=password]{width:100%;font-size:1rem;color:var(--ink);padding:.72rem .85rem;border:1px solid #d7dde7;border-radius:10px;outline:none}
+.lbox input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+.chk{display:flex;gap:.45rem;align-items:center;margin-top:.8rem;font-size:.85rem;color:var(--tx)}
+.lbox button{width:100%;margin-top:1.1rem;font-weight:600;font-size:1rem;padding:.75rem;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer}
+.lbox button:hover{background:var(--acc6)}
+.err{margin-top:.9rem;background:var(--redbg);color:#b91c1c;border-radius:8px;padding:.55rem .75rem;font-size:.86rem}
+/* ---- sarlavha ---- */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.hrow{max-width:1360px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hrow h1{margin:0;font-size:1.05rem;color:var(--ink);font-weight:650;letter-spacing:-.01em}
+.meta{font-size:.78rem;color:var(--mut)}
+.sp{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .8rem;font-size:.84rem;cursor:pointer;color:var(--tx)}
+.chip:hover{border-color:#c7d2fe}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+nav.tabs{max-width:1360px;margin:0 auto;padding:0 20px;display:flex;gap:2px;overflow-x:auto}
+nav.tabs button{border:0;background:none;padding:.6rem .9rem;font-weight:600;color:var(--mut);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+nav.tabs .cnt{font-weight:500;color:var(--mut2);margin-left:.3rem}
+main{max-width:1360px;margin:0 auto;padding:18px 20px 60px}
+/* ---- kartalar ---- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;position:relative;overflow:hidden}
+.kpi .l{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;font-weight:600;color:var(--mut)}
+.kpi .v{font-size:1.5rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:.78rem;color:var(--mut);margin-top:2px}
+.kpi.k-acc{border-left:3px solid var(--acc)} .kpi.k-grn{border-left:3px solid var(--grn)} .kpi.k-amb{border-left:3px solid #f59e0b} .kpi.k-red{border-left:3px solid var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px 18px;margin-bottom:16px}
+.card h3{margin:0 0 2px;font-size:1rem;color:var(--ink);font-weight:650}
+.card .sub{font-size:.8rem;color:var(--mut);margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:16px}
+/* ---- jadval ---- */
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:calc(100vh - 230px)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;z-index:2;background:#f8fafc;color:var(--mut);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;font-weight:650;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:default}
+th.s{cursor:pointer;user-select:none} th.s:hover{color:var(--ink)} th .ar{color:var(--acc)}
+td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+tbody tr:hover td{background:#f8faff}
+tr.click{cursor:pointer}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.strong{color:var(--ink);font-weight:600}
+tr.grp td{background:#f8fafc;font-weight:650;color:var(--ink);font-size:.82rem;letter-spacing:.02em}
+tr.tot td{background:#f1f5f9;font-weight:700;color:var(--ink);border-top:1px solid var(--line)}
+.code{color:var(--mut);font-size:.78rem}
+.izt{max-width:340px;color:var(--tx);font-size:.84rem}
+.bar{position:relative;height:6px;background:#eef1f6;border-radius:99px;min-width:70px;margin-top:5px;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--acc)}
+.pct{font-size:.76rem;color:var(--mut)}
+.tag{display:inline-block;border-radius:999px;padding:.12rem .55rem;font-size:.72rem;font-weight:600;white-space:nowrap}
+.t-grn{background:var(--grnbg);color:#047857}.t-amb{background:var(--ambbg);color:var(--amb)}.t-red{background:var(--redbg);color:#b91c1c}
+.t-gry{background:#f1f5f9;color:var(--mut)}.t-sky{background:var(--skybg);color:var(--sky)}.t-acc{background:var(--acc50);color:var(--acc6)}
+/* ---- filtrlar ---- */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f span{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600}
+.f input,.f select{border:1px solid #d7dde7;border-radius:8px;padding:.45rem .6rem;background:#fff;min-width:150px;outline:none}
+.f input:focus,.f select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+.f input[type=search]{min-width:240px}
+.btn{border:1px solid #c7d2fe;background:#fff;color:var(--acc);border-radius:8px;padding:.47rem .85rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--acc50)}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)} .btn.pri:hover{background:var(--acc6)}
+.cntline{font-size:.82rem;color:var(--mut);margin:0 0 8px}
+/* ---- tafsilot paneli ---- */
+#ov{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:40}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:#fff;z-index:41;box-shadow:-10px 0 30px rgba(15,23,42,.15);overflow:auto;padding:20px 22px}
+#dr h2{margin:0;font-size:1.15rem;color:var(--ink)}
+.x{float:right;border:0;background:#f1f5f9;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:18px;color:var(--mut)}
+.dl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+.dl div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.dl b{display:block;color:var(--ink);font-size:.98rem;font-variant-numeric:tabular-nums}.dl span{font-size:.72rem;color:var(--mut)}
+.tl{border-left:2px solid var(--acc100);margin:8px 0 0 6px;padding-left:14px}
+.tl .it{position:relative;margin-bottom:12px}
+.tl .it:before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.tl .h{font-size:.76rem;color:var(--mut)}
+.sec{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:650;margin:16px 0 6px}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.note{font-size:.78rem;color:var(--mut);margin-top:10px}
+footer{max-width:1360px;margin:0 auto;padding:0 20px 30px;font-size:.75rem;color:var(--mut2)}
+@media (max-width:700px){
+  .hrow{padding:10px 12px} main{padding:12px} nav.tabs{padding:0 8px}
+  .grid2{grid-template-columns:1fr} .kpis{grid-template-columns:1fr 1fr;gap:8px} .kpi .v{font-size:1.2rem}
+  .f,.f input,.f select,.f input[type=search]{min-width:0;width:100%} .filters .f{flex:1 1 45%}
+  .tw{max-height:none} .izt{max-width:220px}
+}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form class="lbox" id="lf">
+    <div class="brand"><div class="mark">Z</div><div><b>Dekabr zadacha</b><small>Qarzdor klientlar — visit natijalari</small></div></div>
+    <label for="pw">Parol</label>
+    <input id="pw" type="password" autocomplete="current-password" required autofocus>
+    <label class="chk"><input type="checkbox" id="rem" checked> Shu qurilmada eslab qolish</label>
+    <button id="lb">Kirish</button>
+    <div class="err hide" id="le"></div>
+  </form>
+</section>
+
+<div id="app" class="hide">
+<header>
+  <div class="hrow">
+    <h1>Dekabr zadacha</h1>
+    <span class="meta" id="meta"></span>
+    <span class="sp"></span>
+    <div class="chips" id="fils"></div>
+    <button class="btn" id="out" title="Chiqish">Chiqish</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-t="umumiy" class="on">Umumiy</button>
+    <button data-t="mijoz">Mijozlar<span class="cnt" id="c-mijoz"></span></button>
+    <button data-t="vada">Va'dalar<span class="cnt" id="c-vada"></span></button>
+    <button data-t="agent">Agentlar</button>
+  </nav>
+</header>
+<main>
+  <!-- UMUMIY -->
+  <section id="t-umumiy">
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <h3>Agentlar guruhlari bo'yicha natija</h3>
+      <div class="sub">Qatorni bosing — shu guruh mijozlari ochiladi. Natija = visit qilingan mijozlar.</div>
+      <div class="tw" style="max-height:none"><table id="gt"></table></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Zadacha turlari bo'yicha</h3><div class="sub">Visit qilingan va bajarilgan ulush</div><div class="tw" style="max-height:none"><table id="zt"></table></div></div>
+      <div class="card"><h3>Kunlik visitlar</h3><div class="sub">Oxirgi visit sanasi bo'yicha mijozlar soni</div><div id="days"></div></div>
+    </div>
+  </section>
+
+  <!-- MIJOZLAR -->
+  <section id="t-mijoz" class="hide">
+    <div class="filters">
+      <label class="f"><span>Qidirish</span><input type="search" id="q" placeholder="Kod, nom yoki izoh..."></label>
+      <label class="f"><span>Agent</span><select id="fa"></select></label>
+      <label class="f"><span>Zadacha</span><select id="fz"></select></label>
+      <label class="f"><span>Holat</span><select id="fh">
+        <option value="">Barchasi</option><option value="visit">Visit qilingan</option><option value="visit_yoq">Visit qilinmagan</option>
+        <option value="bajarildi">Zadacha bajarildi</option><option value="kelishuv">Kelishuv (bajarilmagan)</option>
+        <option value="yetgan">Ostatka qarzga yetgan</option><option value="vada_otgan">Va'da muddati o'tgan</option></select></label>
+      <span class="sp"></span>
+      <button class="btn" id="reset">Tozalash</button>
+      <button class="btn pri" id="xl">Excel</button>
+    </div>
+    <p class="cntline" id="mcnt"></p>
+    <div class="tw"><table id="mt"></table></div>
+  </section>
+
+  <!-- VA'DALAR -->
+  <section id="t-vada" class="hide">
+    <div class="kpis" id="vkpis"></div>
+    <div class="filters">
+      <label class="f"><span>Ko'rinish</span><select id="vf">
+        <option value="otgan">Muddati o'tgan (qarz hali bor)</option><option value="bugun">Bugun va 7 kun ichida</option><option value="">Barcha va'dalar</option></select></label>
+      <label class="f"><span>Agent</span><select id="va"></select></label>
+      <span class="sp"></span><button class="btn pri" id="vxl">Excel</button>
+    </div>
+    <p class="note" style="margin:-4px 0 10px">Va'da sanasi agent izohidagi sanadan avtomatik olinadi (masalan "25.12.2026 gacha yopadi"). Muddati o'tgan = sana o'tgan, lekin hozirgi qarz hali yopilmagan.</p>
+    <div class="tw"><table id="vt"></table></div>
+  </section>
+
+  <!-- AGENTLAR -->
+  <section id="t-agent" class="hide">
+    <div class="card">
+      <h3>Agentlar faolligi</h3>
+      <div class="sub">Biriktirilgan mijozlar, visitlar va izohlar. Izohsiz visit — manbada visit bor, lekin agent o'sha kuni izoh yozmagan.</div>
+      <div class="tw" style="max-height:none"><table id="at"></table></div>
+    </div>
+  </section>
+</main>
+<footer id="foot"></footer>
+</div>
+
+<div id="ov" class="hide"></div>
+<aside id="dr" class="hide"></aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(n,d=0)=>n==null||n===""?"":Number(n).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d}).replace(/,/g," ");
+const usd=n=>n==null?"":(n<0?"-$":"$")+fmt(Math.abs(n));
+const pc=(a,b)=>b?Math.round(a/b*100):0;
+const dd=s=>s?s.slice(8,10)+"."+s.slice(5,7):"";
+const TODAY=new Date(new Date().getTime()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let D=null, FIL="", SORT={k:"qarz",d:-1}, VIEWF={};
+
+/* ---------------- shifrni ochish ---------------- */
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function ochish(enc,parol){
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(parol),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(enc.salt),iterations:enc.it,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(enc.iv)},key,b64(enc.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function kirish(parol,silent){
+  const le=$("#le"); le.classList.add("hide"); $("#lb").disabled=true;
+  try{
+    const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok) throw new Error("Ma'lumot fayli topilmadi ("+r.status+")");
+    const enc=await r.json();
+    let data; try{data=await ochish(enc,parol)}catch(e){throw new Error("Parol noto'g'ri")}
+    if($("#rem").checked||silent) store.set("zd_pw",parol);
+    D=prepare(data); $("#login").classList.add("hide"); $("#app").classList.remove("hide"); init();
+  }catch(e){ if(silent){store.del("zd_pw");} else {le.textContent=e.message; le.classList.remove("hide");} }
+  $("#lb").disabled=false;
+}
+$("#lf").onsubmit=e=>{e.preventDefault(); kirish($("#pw").value)};
+$("#out").onclick=()=>{store.del("zd_pw"); location.reload()};
+{const p=store.get("zd_pw"); if(p) kirish(p,true);}
+
+/* ---------------- tayyorlash ---------------- */
+function grpKey(a){return a&&a.length?a.join(" / "):"Biriktirilmagan"}
+function prepare(d){
+  const izs=new Set(d.izohsiz.map(x=>x.kod));
+  d.mijozlar.forEach(m=>{
+    m.dvk=grpKey(m.dv); m.okk=grpKey(m.ock);
+    m.agents=[...new Set([...m.dv,...m.ock])];
+    m.lastIz=m.iz.length?m.iz[m.iz.length-1]:null;
+    m.hq=m.v?m.v.hq:m.qarz;
+    m.vadaOtgan=!!(m.vada&&m.vada<TODAY&&m.v&&m.v.hq>d.qoida.qarz_yopildi_usd);
+    m.izohsiz=izs.has(m.kod);
+    m._s=(m.kod+" "+m.nom+" "+m.iz.map(z=>z.t).join(" ")).toLowerCase();
+  });
+  return d;
+}
+const rows=()=>D.mijozlar.filter(m=>!FIL||m.fil===FIL);
+
+/* ---------------- umumiy ---------------- */
+function kpis(){
+  const R=rows(), v=R.filter(m=>m.v);
+  const s=(a,f)=>a.reduce((x,m)=>x+(f(m)||0),0);
+  const baj=v.filter(m=>m.bajardi).length, yet=v.filter(m=>m.yetgan).length;
+  const vadaO=R.filter(m=>m.vadaOtgan).length;
+  const K=[
+    ["Klientlar",fmt(R.length),"zadacha berilgan","k-acc"],
+    ["Visit qilingan",fmt(v.length),pc(v.length,R.length)+"% · qolgan "+fmt(R.length-v.length),"k-acc"],
+    ["Zadacha bajarildi",fmt(baj),pc(baj,v.length)+"% visit qilinganlardan","k-grn"],
+    ["Kelishuv qilingan",fmt(v.length-baj),"visit bor, zadacha ochiq","k-amb"],
+    ["Ostatka qarzga yetgan",fmt(yet),"yetmagan: "+fmt(v.length-yet),""],
+    ["Va'da muddati o'tgan",fmt(vadaO),"qarz hali yopilmagan","k-red"],
+    ["Boshlang'ich qarz",usd(s(R,m=>m.qarz)),"ro'yxat bo'yicha",""],
+    ["Dekabr to'lov",usd(s(v,m=>m.v.tol)),"vazvrat: "+usd(s(v,m=>m.v.vz)),"k-grn"],
+  ];
+  $("#kpis").innerHTML=K.map(k=>`<div class="kpi ${k[3]}"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join("");
+}
+function groupTable(){
+  const fils=FIL?[FIL]:[...new Set(D.mijozlar.map(m=>m.fil))];
+  let h=`<thead><tr><th>Guruh</th><th class="n">Klientlar</th><th style="min-width:150px">Natija (visit)</th><th class="n">Ostatka yetgan</th><th class="n">Yetmagan</th><th class="n">Bajarildi</th><th class="n">Kelishuv</th><th class="n">Va'da o'tgan</th><th class="n">Dekabr to'lov</th></tr></thead><tbody>`;
+  const T={n:0,v:0,y:0,b:0,o:0,t:0};
+  const line=(lbl,R,attr)=>{
+    const v=R.filter(m=>m.v), y=v.filter(m=>m.yetgan).length, b=v.filter(m=>m.bajardi).length, o=R.filter(m=>m.vadaOtgan).length, t=v.reduce((a,m)=>a+m.v.tol,0);
+    const p=pc(v.length,R.length);
+    return {html:`<tr class="click" ${attr}><td class="strong">${esc(lbl)}</td><td class="n">${R.length}</td><td><span class="pct">${v.length} · ${p}%</span><div class="bar"><i style="width:${p}%"></i></div></td><td class="n">${y}</td><td class="n">${v.length-y}</td><td class="n">${b?`<span class="tag t-grn">${b}</span>`:0}</td><td class="n">${v.length-b}</td><td class="n">${o?`<span class="tag t-red">${o}</span>`:"–"}</td><td class="n">${usd(t)}</td></tr>`,n:R.length,v:v.length,y,b,o,t};
+  };
+  for(const f of fils){
+    const F=D.mijozlar.filter(m=>m.fil===f);
+    for(const [ttl,key] of [["Dusel / Veral agentlari","dvk"],["Ockean / Tools agentlari","okk"]]){
+      const gs=[...new Set(F.map(m=>m[key]))].sort((a,b)=>(a==="Biriktirilmagan")-(b==="Biriktirilmagan")||F.filter(m=>m[key]===b).length-F.filter(m=>m[key]===a).length);
+      if(gs.length===1&&gs[0]==="Biriktirilmagan") continue;
+      h+=`<tr class="grp"><td colspan="9">${esc(f)} · ${ttl}</td></tr>`;
+      for(const g of gs){ const L=line(g,F.filter(m=>m[key]===g),`data-f="${esc(f)}" data-k="${key}" data-g="${esc(g)}"`); h+=L.html; }
+    }
+    const L=line(f+" — jami (noyob mijozlar)",F,`data-f="${esc(f)}"`); h+=L.html.replace('<tr class="click"','<tr class="click tot"');
+    T.n+=L.n;T.v+=L.v;T.y+=L.y;T.b+=L.b;T.o+=L.o;T.t+=L.t;
+  }
+  if(!FIL) h+=`<tr class="tot"><td>Umumiy</td><td class="n">${T.n}</td><td><span class="pct">${T.v} · ${pc(T.v,T.n)}%</span><div class="bar"><i style="width:${pc(T.v,T.n)}%"></i></div></td><td class="n">${T.y}</td><td class="n">${T.v-T.y}</td><td class="n">${T.b}</td><td class="n">${T.v-T.b}</td><td class="n">${T.o}</td><td class="n">${usd(T.t)}</td></tr>`;
+  $("#gt").innerHTML=h+"</tbody>";
+  $$("#gt tr.click").forEach(tr=>tr.onclick=()=>{
+    VIEWF={fil:tr.dataset.f,key:tr.dataset.k,g:tr.dataset.g};
+    if(tr.dataset.f&&!FIL){FIL=tr.dataset.f; drawFils();}
+    $("#fa").value=""; tab("mijoz");
+  });
+}
+function zadTable(){
+  const R=rows(), zs=[...new Set(R.map(m=>m.zad))].sort();
+  let h=`<thead><tr><th>Zadacha</th><th class="n">Klientlar</th><th class="n">Visit</th><th class="n">Bajarildi</th><th style="min-width:120px">Bajarilish</th></tr></thead><tbody>`;
+  for(const z of zs){const Z=R.filter(m=>m.zad===z), v=Z.filter(m=>m.v).length, b=Z.filter(m=>m.bajardi).length, p=pc(b,Z.length);
+    h+=`<tr><td>${esc(z)}</td><td class="n">${Z.length}</td><td class="n">${v}</td><td class="n">${b}</td><td><span class="pct">${p}%</span><div class="bar"><i style="width:${p}%;background:var(--grn)"></i></div></td></tr>`;}
+  $("#zt").innerHTML=h+"</tbody>";
+  const c={}; R.forEach(m=>{if(m.v&&m.v.sana) c[m.v.sana]=(c[m.v.sana]||0)+1});
+  const ks=Object.keys(c).sort(), mx=Math.max(1,...Object.values(c));
+  $("#days").innerHTML=ks.length?`<div style="display:flex;align-items:flex-end;gap:8px;height:170px;padding-top:10px">${ks.map(k=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><span class="pct" style="color:var(--ink);font-weight:600">${c[k]}</span><div style="width:100%;max-width:44px;height:${Math.max(3,c[k]/mx*120)}px;background:var(--acc);border-radius:6px 6px 2px 2px"></div><span class="pct">${dd(k)}</span></div>`).join("")}</div>`:`<div class="empty">Visit yo'q</div>`;
+}
+
+/* ---------------- mijozlar ---------------- */
+function holatTag(m){
+  if(!m.v) return `<span class="tag t-gry">Visit yo'q</span>`;
+  if(m.bajardi) return `<span class="tag t-grn">Bajarildi</span>`;
+  return `<span class="tag t-amb">Kelishuv</span>`;
+}
+function vadaTag(m){
+  if(!m.vada) return "";
+  if(m.vadaOtgan) return `<span class="tag t-red">${dd(m.vada)}</span>`;
+  if(m.v&&m.v.hq<=D.qoida.qarz_yopildi_usd) return `<span class="tag t-grn">${dd(m.vada)}</span>`;
+  return `<span class="tag t-sky">${dd(m.vada)}</span>`;
+}
+function filterM(){
+  const q=$("#q").value.trim().toLowerCase(), a=$("#fa").value, z=$("#fz").value, h=$("#fh").value;
+  return rows().filter(m=>{
+    if(VIEWF.key&&m[VIEWF.key]!==VIEWF.g) return false;
+    if(q&&!m._s.includes(q)) return false;
+    if(a&&!m.agents.includes(a)) return false;
+    if(z&&m.zad!==z) return false;
+    if(h==="visit"&&!m.v) return false; if(h==="visit_yoq"&&m.v) return false;
+    if(h==="bajarildi"&&!m.bajardi) return false; if(h==="kelishuv"&&(m.bajardi||!m.v)) return false;
+    if(h==="yetgan"&&!m.yetgan) return false; if(h==="vada_otgan"&&!m.vadaOtgan) return false;
+    return true;
+  });
+}
+const MCOLS=[
+  ["kod","Mijoz",m=>`<div class="strong" style="color:var(--ink)">${esc(m.nom)}</div><div class="code">${esc(m.kod)} · ${esc(m.fil)}</div>`,m=>m.nom],
+  ["zad","Zadacha",m=>`<span style="font-size:.82rem">${esc(m.zad)}</span>`,m=>m.zad],
+  ["ag","Agentlar",m=>`<span class="code">${esc([m.dv.join(", "),m.ock.join(", ")].filter(Boolean).join(" · ")||"–")}</span>`,m=>m.agents.join()],
+  ["qarz","Qarz (ro'yxat)",m=>usd(m.qarz),m=>m.qarz,1],
+  ["sana","Visit",m=>m.v?dd(m.v.sana):"",m=>m.v?m.v.sana:"",1],
+  ["ost","Ostatka",m=>m.v?usd(m.v.ost):"",m=>m.v?m.v.ost:-1,1],
+  ["tol","To'lov",m=>m.v&&m.v.tol?usd(m.v.tol):"",m=>m.v?m.v.tol:-1,1],
+  ["vz","Vazvrat",m=>m.v&&m.v.vz?usd(m.v.vz):"",m=>m.v?m.v.vz:-1,1],
+  ["hq","Hozirgi qarz",m=>m.v?usd(m.v.hq):"",m=>m.v?m.v.hq:-1,1],
+  ["holat","Holat",holatTag,m=>m.v?(m.bajardi?2:1):0],
+  ["vada","Va'da",vadaTag,m=>m.vada||""],
+  ["iz","Oxirgi izoh",m=>m.lastIz?`<div class="izt"><span class="code">${esc(m.lastIz.agent.split(" ")[0])} ${dd(m.lastIz.sana)}:</span> ${esc(m.lastIz.t)}</div>`:(m.v?`<span class="tag t-red">Izohsiz</span>`:""),m=>m.lastIz?m.lastIz.t:""],
+];
+function drawM(){
+  let R=filterM();
+  const col=MCOLS.find(c=>c[0]===SORT.k)||MCOLS[3];
+  R.sort((a,b)=>{const x=col[3](a),y=col[3](b);return (x>y?1:x<y?-1:0)*SORT.d});
+  const lim=600;
+  let h=`<thead><tr>${MCOLS.map(c=>`<th class="s ${c[4]?"n":""}" data-k="${c[0]}">${c[1]}${SORT.k===c[0]?` <span class="ar">${SORT.d>0?"▲":"▼"}</span>`:""}</th>`).join("")}</tr></thead><tbody>`;
+  h+=R.slice(0,lim).map(m=>`<tr class="click" data-kod="${esc(m.kod)}">${MCOLS.map(c=>`<td class="${c[4]?"n":""}">${c[2](m)}</td>`).join("")}</tr>`).join("");
+  if(!R.length) h+=`<tr><td colspan="${MCOLS.length}" class="empty">Mos mijoz topilmadi</td></tr>`;
+  $("#mt").innerHTML=h+"</tbody>";
+  const tq=R.reduce((a,m)=>a+m.qarz,0), tt=R.reduce((a,m)=>a+(m.v?m.v.tol:0),0);
+  $("#mcnt").innerHTML=`<b style="color:var(--ink)">${fmt(R.length)}</b> ta mijoz · qarz ${usd(tq)} · dekabr to'lov ${usd(tt)}`+(R.length>lim?` · birinchi ${lim} tasi ko'rsatildi (Excel'da hammasi)`:"")+(VIEWF.key?` · guruh: <span class="tag t-acc">${esc(VIEWF.g)}</span> <a href="#" id="clrg">olib tashlash</a>`:"");
+  const c=$("#clrg"); if(c) c.onclick=e=>{e.preventDefault(); VIEWF={}; drawM()};
+  $$("#mt th.s").forEach(th=>th.onclick=()=>{const k=th.dataset.k; SORT={k,d:SORT.k===k?-SORT.d:(MCOLS.find(c=>c[0]===k)[4]?-1:1)}; drawM()});
+  $$("#mt tr.click").forEach(tr=>tr.onclick=()=>openDr(tr.dataset.kod));
+  $("#c-mijoz").textContent=fmt(rows().length);
+}
+function selFill(){
+  const R=rows();
+  const ag=[...new Set(R.flatMap(m=>m.agents))].sort();
+  const opt=(v,l)=>`<option value="${esc(v)}">${esc(l)}</option>`;
+  const nm=a=>D.agentlar[a]||a;
+  for(const id of ["#fa","#va"]){const cur=$(id).value; $(id).innerHTML=opt("","Barchasi")+ag.map(a=>opt(a,nm(a))).join(""); if(ag.includes(cur)) $(id).value=cur;}
+  const cz=$("#fz").value, zs=[...new Set(R.map(m=>m.zad))].sort();
+  $("#fz").innerHTML=opt("","Barchasi")+zs.map(z=>opt(z,z)).join(""); if(zs.includes(cz)) $("#fz").value=cz;
+}
+
+/* ---------------- tafsilot ---------------- */
+function openDr(kod){
+  const m=D.mijozlar.find(x=>x.kod===kod); if(!m) return;
+  const p=Object.entries(m.p).filter(([k,v])=>v).map(([k,v])=>`<div><b>${usd(v)}</b><span>${k}</span></div>`).join("")+(m.cable?`<div><b>${fmt(m.cable)} so'm</b><span>Cable</span></div>`:"");
+  const v=m.v;
+  $("#dr").innerHTML=`<button class="x" id="xx" aria-label="Yopish">×</button>
+   <h2>${esc(m.nom)}</h2><div class="code">${esc(m.kod)} · ${esc(m.fil)} · ochilgan ${esc(m.ochilgan||"–")}</div>
+   <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${holatTag(m)} ${m.vada?`<span class="tag t-sky">Va'da: ${dd(m.vada)}</span>`:""} ${m.vadaOtgan?`<span class="tag t-red">Va'da muddati o'tgan</span>`:""}</div>
+   <div class="sec">Zadacha</div><div style="color:var(--ink);font-weight:600">${esc(m.zad)}</div>
+   <div class="code" style="margin-top:4px">Dusel/Veral: ${esc(m.dv.map(a=>D.agentlar[a]||a).join(", ")||"–")}<br>Ockean/Tools: ${esc(m.ock.map(a=>D.agentlar[a]||a).join(", ")||"–")}</div>
+   <div class="sec">Visit natijasi</div>
+   ${v?`<div class="dl"><div><b>${dd(v.sana)}</b><span>${esc(v.agent)}</span></div><div><b>${usd(v.ost)}</b><span>Ostatka ${m.yetgan?"(qarzga yetadi)":"(qarzga yetmaydi)"}</span></div><div><b>${usd(v.tol)}</b><span>Dekabr to'lov</span></div><div><b>${usd(v.vz)}</b><span>Dekabr vazvrat</span></div><div><b>${usd(v.hq)}</b><span>Hozirgi qarz</span></div><div><b>${usd(m.qarz)}</b><span>Ro'yxatdagi qarz</span></div></div>`:`<div class="empty" style="padding:12px;text-align:left">Hali visit qilinmagan</div>`}
+   <div class="sec">Qarz loyihalar bo'yicha (ro'yxat)</div><div class="dl">${p||"<div><b>–</b></div>"}</div>
+   <div class="sec">Yillik</div><div class="dl"><div><b>${usd(m.ytol)}</b><span>To'lov</span></div><div><b>${usd(m.ysav)}</b><span>Savdo</span></div></div>
+   <div class="sec">Izohlar (${m.iz.length})</div>
+   ${m.iz.length?`<div class="tl">${m.iz.slice().reverse().map(z=>`<div class="it"><div class="h">${dd(z.sana)} · ${esc(z.agent)} ${z.vada?`· <span class="tag t-sky">va'da ${dd(z.vada)}</span>`:""}</div><div>${esc(z.t)}</div></div>`).join("")}</div>`:`<div class="code">Izoh yo'q</div>`}`;
+  $("#ov").classList.remove("hide"); $("#dr").classList.remove("hide"); $("#xx").onclick=closeDr;
+}
+function closeDr(){$("#ov").classList.add("hide"); $("#dr").classList.add("hide")}
+$("#ov").onclick=closeDr; document.addEventListener("keydown",e=>{if(e.key==="Escape") closeDr()});
+
+/* ---------------- va'dalar ---------------- */
+function drawV(){
+  const R=rows().filter(m=>m.vada), f=$("#vf").value, a=$("#va").value;
+  const wk=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
+  const all=R.length, ot=R.filter(m=>m.vadaOtgan).length, bug=R.filter(m=>m.vada>=TODAY&&m.vada<=wk).length;
+  const yop=R.filter(m=>m.v&&m.v.hq<=D.qoida.qarz_yopildi_usd).length;
+  $("#vkpis").innerHTML=[["Va'da berilgan",all,"izohda sana bor","k-acc"],["Muddati o'tgan",ot,"qarz hali bor","k-red"],["7 kun ichida",bug,"bugundan boshlab","k-amb"],["Qarz yopilgan",yop,"va'da bajarilgan","k-grn"]]
+    .map(k=>`<div class="kpi ${k[3]}"><div class="l">${k[0]}</div><div class="v">${fmt(k[1])}</div><div class="s">${k[2]}</div></div>`).join("");
+  let L=R.filter(m=>(!a||m.agents.includes(a))&&(f==="otgan"?m.vadaOtgan:f==="bugun"?(m.vada>=TODAY&&m.vada<=wk):true)).sort((x,y)=>x.vada<y.vada?-1:x.vada>y.vada?1:y.hq-x.hq);
+  VLIST=L;
+  let h=`<thead><tr><th>Va'da</th><th>Mijoz</th><th>Agentlar</th><th class="n">Ostatka</th><th class="n">To'lov</th><th class="n">Hozirgi qarz</th><th>Izoh</th></tr></thead><tbody>`;
+  let cur="";
+  for(const m of L){
+    if(m.vada!==cur){cur=m.vada; const lbl=cur<TODAY?"o'tgan":cur===TODAY?"bugun":""; h+=`<tr class="grp"><td colspan="7">${dd(cur)}.${cur.slice(0,4)} ${lbl?`· ${lbl}`:""} · ${L.filter(x=>x.vada===cur).length} ta</td></tr>`;}
+    const z=[...m.iz].reverse().find(z=>z.vada)||m.lastIz;
+    h+=`<tr class="click" data-kod="${esc(m.kod)}"><td>${vadaTag(m)}</td><td><div class="strong" style="color:var(--ink)">${esc(m.nom)}</div><div class="code">${esc(m.kod)} · ${esc(m.fil)}</div></td><td class="code">${esc(m.agents.join(", "))}</td><td class="n">${m.v?usd(m.v.ost):""}</td><td class="n">${m.v&&m.v.tol?usd(m.v.tol):""}</td><td class="n strong">${m.v?usd(m.v.hq):usd(m.qarz)}</td><td><div class="izt"><span class="code">${esc(z.agent.split(" ")[0])} ${dd(z.sana)}:</span> ${esc(z.t)}</div></td></tr>`;
+  }
+  if(!L.length) h+=`<tr><td colspan="7" class="empty">Bu ko'rinishda va'da yo'q</td></tr>`;
+  $("#vt").innerHTML=h+"</tbody>";
+  $$("#vt tr.click").forEach(tr=>tr.onclick=()=>openDr(tr.dataset.kod));
+  $("#c-vada").textContent=ot?ot:"";
+}
+let VLIST=[];
+
+/* ---------------- agentlar ---------------- */
+function drawA(){
+  const R=rows(), codes=new Set(R.map(m=>m.kod));
+  const A={};
+  const g=a=>A[a]||(A[a]={a,bir:0,vis:new Set(),iz:0,izsiz:0,vada:0,baj:0,fil:new Set()});
+  R.forEach(m=>{m.agents.forEach(a=>{const x=g(a); x.bir++; x.fil.add(m.fil); if(m.bajardi) x.baj++;});
+    m.iz.forEach(z=>{const x=g(z.agent.split(" ")[0].toUpperCase()); x.iz++; x.vis.add(m.kod+z.sana); x.fil.add(m.fil); if(z.vada) x.vada++;});
+    if(m.v){const x=g(m.v.agent.split(" ")[0].toUpperCase()); x.vis.add(m.kod+m.v.sana); x.fil.add(m.fil);} });
+  D.izohsiz.filter(z=>codes.has(z.kod)).forEach(z=>g(z.agent.split(" ")[0].toUpperCase()).izsiz++);
+  const L=Object.values(A).sort((x,y)=>[...x.fil][0]<[...y.fil][0]?-1:[...x.fil][0]>[...y.fil][0]?1:y.vis.size-x.vis.size);
+  let h=`<thead><tr><th>Agent</th><th>Filial</th><th class="n">Biriktirilgan</th><th class="n">Visitlar</th><th style="min-width:130px">Qamrov</th><th class="n">Izohlar</th><th class="n">Izohsiz visit</th><th class="n">Va'da olingan</th><th class="n">Bajarilgan (mijoz)</th></tr></thead><tbody>`;
+  h+=L.map(x=>{const p=Math.min(100,pc(x.vis.size,x.bir));return `<tr class="click" data-a="${esc(x.a)}"><td><div class="strong" style="color:var(--ink)">${esc(D.agentlar[x.a]||x.a)}</div></td><td class="code">${esc([...x.fil].join(", "))}</td><td class="n">${x.bir}</td><td class="n">${x.vis.size}</td><td>${x.bir?`<span class="pct">${p}%</span><div class="bar"><i style="width:${p}%"></i></div>`:""}</td><td class="n">${x.iz}</td><td class="n">${x.izsiz?`<span class="tag t-red">${x.izsiz}</span>`:"–"}</td><td class="n">${x.vada}</td><td class="n">${x.baj}</td></tr>`}).join("");
+  $("#at").innerHTML=h+"</tbody>";
+  $$("#at tr.click").forEach(tr=>tr.onclick=()=>{VIEWF={}; selFill(); $("#fa").value=tr.dataset.a; tab("mijoz")});
+}
+
+/* ---------------- excel ---------------- */
+function excel(list,name){
+  const data=list.map(m=>({"Filial":m.fil,"Klient kodi":m.kod,"Klient nomi":m.nom,"Zadacha":m.zad,"Dusel/Veral agent":m.dv.join(", "),"Ockean/Tools agent":m.ock.join(", "),
+    "Qarz (ro'yxat) $":m.qarz,"Visit sanasi":m.v?m.v.sana:"","Visit agent":m.v?m.v.agent:"","Ostatka $":m.v?m.v.ost:"","Dekabr to'lov $":m.v?m.v.tol:"","Dekabr vazvrat $":m.v?m.v.vz:"",
+    "Hozirgi qarz $":m.v?m.v.hq:"","Ostatka qarzga yetgan":m.v?(m.yetgan?"Ha":"Yo'q"):"","Holat":!m.v?"Visit yo'q":m.bajardi?"Bajarildi":"Kelishuv","Va'da sanasi":m.vada,"Va'da o'tgan":m.vadaOtgan?"Ha":"",
+    "Izohlar":m.iz.map(z=>`${z.agent.split(" ")[0]} ${dd(z.sana)}: ${z.t}`).join(" | ")}));
+  if(window.XLSX){const ws=XLSX.utils.json_to_sheet(data); ws["!cols"]=Object.keys(data[0]||{}).map(k=>({wch:Math.min(48,Math.max(10,k.length+2))}));
+    const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,"Mijozlar"); XLSX.writeFile(wb,name+".xlsx");}
+  else{const k=Object.keys(data[0]||{}); const csv=[k.join(";")].concat(data.map(r=>k.map(c=>`"${String(r[c]).replace(/"/g,'""')}"`).join(";"))).join("\n");
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"})); a.download=name+".csv"; a.click();}
+}
+$("#xl").onclick=()=>excel(filterM(),"Zadacha_mijozlar_"+(FIL||"barcha")+"_"+TODAY);
+$("#vxl").onclick=()=>excel(VLIST,"Zadacha_vadalar_"+(FIL||"barcha")+"_"+TODAY);
+
+/* ---------------- boshqaruv ---------------- */
+function drawFils(){
+  const f=[...new Set(D.mijozlar.map(m=>m.fil))].sort();
+  $("#fils").innerHTML=["",...f].map(x=>`<button class="chip ${x===FIL?"on":""}" data-f="${esc(x)}">${x||"Barchasi"}</button>`).join("");
+  $$("#fils .chip").forEach(b=>b.onclick=()=>{FIL=b.dataset.f; VIEWF={}; store.set("zd_fil",FIL); drawFils(); drawAll()});
+}
+let TAB="umumiy";
+function tab(t){TAB=t; store.set("zd_tab",t); $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t)); ["umumiy","mijoz","vada","agent"].forEach(x=>$("#t-"+x).classList.toggle("hide",x!==t)); drawAll();}
+function drawAll(){selFill(); kpis(); groupTable(); zadTable(); drawM(); drawV(); if(TAB==="agent") drawA();}
+function init(){
+  $("#meta").textContent=`Yangilangan ${D.yangilangan} · oxirgi visit ${dd(D.oxirgi_visit)}`;
+  $("#foot").innerHTML=`Manba: ${D.manba.map(esc).join(", ")}.<br>Qoidalar: "Qarzini 0 qiling" — hozirgi qarz $${D.qoida.qarz_yopildi_usd} dan kam; "30% to'lov" — dekabr to'lovi ostatkaning ${D.qoida.tolov_ulushi_30*100}% idan ko'p; "Ostatka oling" — ostatka olingan. Ostatka qarzga yetgan — ostatka ≥ hozirgi qarz.`;
+  const f=store.get("zd_fil"); if(f&&D.mijozlar.some(m=>m.fil===f)) FIL=f;
+  drawFils();
+  $$("#tabs button").forEach(b=>b.onclick=()=>{if(b.dataset.t!=="mijoz") VIEWF={}; tab(b.dataset.t)});
+  ["#q","#fa","#fz","#fh"].forEach(s=>$(s).addEventListener(s==="#q"?"input":"change",drawM));
+  ["#vf","#va"].forEach(s=>$(s).onchange=drawV);
+  $("#reset").onclick=()=>{$("#q").value="";$("#fa").value="";$("#fz").value="";$("#fh").value="";VIEWF={};drawM()};
+  tab(store.get("zd_tab")||"umumiy");
+}
+</script>
+</body>
+</html>
