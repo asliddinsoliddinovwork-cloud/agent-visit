@@ -242,7 +242,7 @@ $("#out").onclick=()=>{store.del("zd_pw"); location.reload()};
 {const p=store.get("zd_pw"); if(p) kirish(p,true);}
 
 /* ---------------- tayyorlash ---------------- */
-function grpKey(a){return a&&a.length?a.join(" / "):"Biriktirilmagan"}
+function grpKey(a){return a&&a.length?a.join(" / "):"Shu loyihada agent yo'q"}
 function prepare(d){
   const izs=new Set(d.izohsiz.map(x=>x.kod));
   d.mijozlar.forEach(m=>{
@@ -288,8 +288,8 @@ function groupTable(){
   for(const f of fils){
     const F=D.mijozlar.filter(m=>m.fil===f);
     for(const [ttl,key] of [["Dusel / Veral agentlari","dvk"],["Ockean / Tools agentlari","okk"]]){
-      const gs=[...new Set(F.map(m=>m[key]))].sort((a,b)=>(a==="Biriktirilmagan")-(b==="Biriktirilmagan")||F.filter(m=>m[key]===b).length-F.filter(m=>m[key]===a).length);
-      if(gs.length===1&&gs[0]==="Biriktirilmagan") continue;
+      const gs=[...new Set(F.map(m=>m[key]))].sort((a,b)=>(a==="Shu loyihada agent yo'q")-(b==="Shu loyihada agent yo'q")||F.filter(m=>m[key]===b).length-F.filter(m=>m[key]===a).length);
+      if(gs.length===1&&gs[0]==="Shu loyihada agent yo'q") continue;
       h+=`<tr class="grp"><td colspan="9">${esc(f)} · ${ttl}</td></tr>`;
       for(const g of gs){ const L=line(g,F.filter(m=>m[key]===g),`data-f="${esc(f)}" data-k="${key}" data-g="${esc(g)}"`); h+=L.html; }
     }
