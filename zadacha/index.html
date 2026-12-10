@@ -288,8 +288,8 @@ function groupTable(){
   for(const f of fils){
     const F=D.mijozlar.filter(m=>m.fil===f);
     for(const [ttl,key] of [["Dusel / Veral agentlari","dvk"],["Ockean / Tools agentlari","okk"]]){
-      const gs=[...new Set(F.map(m=>m[key]))].sort((a,b)=>(a==="Shu loyihada agent yo'q")-(b==="Shu loyihada agent yo'q")||F.filter(m=>m[key]===b).length-F.filter(m=>m[key]===a).length);
-      if(gs.length===1&&gs[0]==="Shu loyihada agent yo'q") continue;
+      const gs=[...new Set(F.map(m=>m[key]))].filter(g=>g!=="Shu loyihada agent yo'q").sort((a,b)=>(a==="Shu loyihada agent yo'q")-(b==="Shu loyihada agent yo'q")||F.filter(m=>m[key]===b).length-F.filter(m=>m[key]===a).length);
+      if(!gs.length) continue;
       h+=`<tr class="grp"><td colspan="9">${esc(f)} · ${ttl}</td></tr>`;
       for(const g of gs){ const L=line(g,F.filter(m=>m[key]===g),`data-f="${esc(f)}" data-k="${key}" data-g="${esc(g)}"`); h+=L.html; }
     }
