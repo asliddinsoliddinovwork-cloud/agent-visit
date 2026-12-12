@@ -140,6 +140,7 @@ footer{max-width:1360px;margin:0 auto;padding:0 20px 30px;font-size:.75rem;color
     <button data-t="umumiy" class="on">Umumiy</button>
     <button data-t="mijoz">Mijozlar<span class="cnt" id="c-mijoz"></span></button>
     <button data-t="vada">Va'dalar<span class="cnt" id="c-vada"></span></button>
+    <button data-t="juft">Juftliklar<span class="cnt" id="c-juft"></span></button>
     <button data-t="agent">Agentlar</button>
   </nav>
 </header>
@@ -187,6 +188,28 @@ footer{max-width:1360px;margin:0 auto;padding:0 20px 30px;font-size:.75rem;color
     </div>
     <p class="note" style="margin:-4px 0 10px">Va'da sanasi agent izohidagi sanadan avtomatik olinadi (masalan "25.12.2026 gacha yopadi"). Muddati o'tgan = sana o'tgan, lekin hozirgi qarz hali yopilmagan.</p>
     <div class="tw"><table id="vt"></table></div>
+  </section>
+
+  <!-- JUFTLIKLAR -->
+  <section id="t-juft" class="hide">
+    <div class="kpis" id="jkpis"></div>
+    <div class="card">
+      <h3>Juft bo'lib kirishi kerak bo'lgan agentlar</h3>
+      <div class="sub">Dusel / Veral zadachasi ikki (yoki undan ko'p) agentga birga qo'yilgan mijozlar. "Ikkalasi kirgan" — juftlikdagi har bir agent dekabrda shu mijozga kamida bir marta visit qilgan. Qatorni bosing — shu juftlik mijozlari pastda ochiladi.</div>
+      <div class="tw" style="max-height:none"><table id="jt"></table></div>
+      <p class="note hide" id="jnote">Diqqat: manbada agentlar bo'yicha visit kunlari yo'q — faqat izohli va oxirgi visitlar hisobga olindi.</p>
+    </div>
+    <div class="filters">
+      <label class="f"><span>Qidirish</span><input type="search" id="jq" placeholder="Kod yoki nom..."></label>
+      <label class="f"><span>Juftlik</span><select id="jj"></select></label>
+      <label class="f"><span>Holat</span><select id="jh">
+        <option value="">Barchasi</option><option value="ikkalasi">Ikkalasi kirgan</option><option value="birga">Bir kunda birga kirgan</option>
+        <option value="qisman">Faqat bittasi kirgan</option><option value="hech">Hech kim kirmagan</option><option value="kirmagan">Kimdir kirmagan (qisman + hech kim)</option></select></label>
+      <span class="sp"></span>
+      <button class="btn pri" id="jxl">Excel</button>
+    </div>
+    <p class="cntline" id="jcnt"></p>
+    <div class="tw"><table id="jm"></table></div>
   </section>
 
   <!-- AGENTLAR -->
@@ -252,6 +275,15 @@ function prepare(d){
     m.hq=m.v?m.v.hq:m.qarz;
     m.vadaOtgan=!!(m.vada&&m.vada<TODAY&&m.v&&m.v.hq>d.qoida.qarz_yopildi_usd);
     m.izohsiz=izs.has(m.kod);
+    m.ak=m.ak||{};
+    const jf=[...new Set(m.dv)];
+    if(jf.length>=2){
+      m.juft=jf; m.jk=jf.join(" + ");
+      const kir=jf.filter(a=>(m.ak[a]||[]).length);
+      m.jkir=kir; m.jyoq=jf.filter(a=>!kir.includes(a));
+      m.jh=kir.length===jf.length?"ikkalasi":kir.length?"qisman":"hech";
+      m.jbirga=m.jh==="ikkalasi"?m.ak[jf[0]].filter(s=>jf.every(a=>m.ak[a].includes(s))):[];
+    }
     m._s=(m.kod+" "+m.nom+" "+m.iz.map(z=>z.t).join(" ")).toLowerCase();
   });
   return d;
@@ -390,6 +422,7 @@ function openDr(kod){
    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${holatTag(m)} ${m.vada?`<span class="tag t-sky">Va'da: ${dd(m.vada)}</span>`:""} ${m.vadaOtgan?`<span class="tag t-red">Va'da muddati o'tgan</span>`:""}</div>
    <div class="sec">Zadacha</div><div style="color:var(--ink);font-weight:600">${esc(m.zad)}</div>
    <div class="code" style="margin-top:4px">Dusel/Veral: ${esc(m.dv.map(a=>D.agentlar[a]||a).join(", ")||"–")}<br>Ockean/Tools: ${esc(m.ock.map(a=>D.agentlar[a]||a).join(", ")||"–")}</div>
+   ${m.juft?`<div class="sec">Juftlik: ${esc(m.jk)}</div><div>${jholat(m)}</div>${m.juft.map(a=>`<div class="code" style="margin-top:4px">${esc(D.agentlar[a]||a)}: ${(m.ak[a]||[]).length?esc(m.ak[a].map(dd).join(", ")):"kirmagan"}</div>`).join("")}`:""}
    <div class="sec">Visit natijasi</div>
    ${v?`<div class="dl"><div><b>${dd(v.sana)}</b><span>${esc(v.agent)}</span></div><div><b>${usd(v.ost)}</b><span>Ostatka ${m.yetgan?"(qarzga yetadi)":"(qarzga yetmaydi)"}</span></div><div><b>${usd(v.tol)}</b><span>Dekabr to'lov</span></div><div><b>${usd(v.vz)}</b><span>Dekabr vazvrat</span></div><div><b>${usd(v.hq)}</b><span>Hozirgi qarz</span></div><div><b>${usd(m.qarz)}</b><span>Ro'yxatdagi qarz</span></div></div>`:`<div class="empty" style="padding:12px;text-align:left">Hali visit qilinmagan</div>`}
    <div class="sec">Qarz loyihalar bo'yicha (ro'yxat)</div><div class="dl">${p||"<div><b>–</b></div>"}</div>
@@ -425,6 +458,77 @@ function drawV(){
 }
 let VLIST=[];
 
+/* ---------------- juftliklar ---------------- */
+const agShort=a=>{const n=D.agentlar[a]; return n?n.split(" ").slice(0,2).join(" "):a};
+const jholat=m=>m.jh==="ikkalasi"?(m.jbirga.length?`<span class="tag t-grn">Birga kirgan</span>`:`<span class="tag t-grn">Ikkalasi kirgan</span>`)
+  :m.jh==="qisman"?`<span class="tag t-amb">Faqat ${esc(m.jkir.join(", "))}</span>`:`<span class="tag t-red">Hech kim</span>`;
+const JTAR={qisman:0,hech:1,ikkalasi:2};
+let JVIEW="", JLIST=[];
+const jrows=()=>rows().filter(m=>m.juft);
+function drawJ(){
+  const R=jrows(), n=R.length;
+  const ik=R.filter(m=>m.jh==="ikkalasi").length, bi=R.filter(m=>m.jbirga.length).length, qi=R.filter(m=>m.jh==="qisman").length, he=n-ik-qi;
+  $("#jkpis").innerHTML=[["Juft zadachali klient",fmt(n),"2+ Dusel/Veral agent","k-acc"],["Ikkalasi kirgan",fmt(ik),pc(ik,n)+"% · har bir agent visit qilgan","k-grn"],
+    ["Bir kunda birga",fmt(bi),"bir kunning o'zida ikkalasi","k-grn"],["Faqat bittasi kirgan",fmt(qi),pc(qi,n)+"% · juftligi kirmagan","k-amb"],["Hech kim kirmagan",fmt(he),pc(he,n)+"%","k-red"]]
+    .map(k=>`<div class="kpi ${k[3]}"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join("");
+  $("#jnote").classList.toggle("hide",D.agent_kunlar_toliq!==false);
+  const fils=[...new Set(R.map(m=>m.fil))].sort();
+  let h=`<thead><tr><th>Juftlik</th><th class="n">Klientlar</th><th style="min-width:150px">Ikkalasi kirgan</th><th class="n">Bir kunda birga</th><th class="n">Faqat bittasi</th><th class="n">Hech kim</th><th>Kirmay qolgan agent (mijoz soni)</th></tr></thead><tbody>`;
+  for(const f of fils){
+    const F=R.filter(m=>m.fil===f);
+    const js=[...new Set(F.map(m=>m.jk))].sort((a,b)=>F.filter(m=>m.jk===b).length-F.filter(m=>m.jk===a).length);
+    h+=`<tr class="grp"><td colspan="7">${esc(f)}</td></tr>`;
+    for(const j of js){
+      const J=F.filter(m=>m.jk===j), a=J.filter(m=>m.jh==="ikkalasi").length, b=J.filter(m=>m.jbirga.length).length, q=J.filter(m=>m.jh==="qisman").length, p=pc(a,J.length);
+      const yoq={}; J.forEach(m=>{if(m.jh==="qisman") m.jyoq.forEach(x=>yoq[x]=(yoq[x]||0)+1)});
+      const yq=Object.entries(yoq).sort((x,y)=>y[1]-x[1]).map(([x,c])=>`<span class="tag t-amb">${esc(agShort(x))} — ${c}</span>`).join(" ");
+      h+=`<tr class="click${JVIEW===f+"|"+j?" tot":""}" data-j="${esc(f+"|"+j)}"><td><div class="strong" style="color:var(--ink)">${esc(j)}</div><div class="code">${esc(J[0].juft.map(agShort).join(" · "))}</div></td><td class="n">${J.length}</td>
+        <td><span class="pct">${a} · ${p}%</span><div class="bar"><i style="width:${p}%;background:var(--grn)"></i></div></td><td class="n">${b||"–"}</td>
+        <td class="n">${q?`<span class="tag t-amb">${q}</span>`:"–"}</td><td class="n">${J.length-a-q?`<span class="tag t-red">${J.length-a-q}</span>`:"–"}</td><td>${yq||"–"}</td></tr>`;
+    }
+  }
+  if(!n) h+=`<tr><td colspan="7" class="empty">Juft zadachali mijoz yo'q</td></tr>`;
+  $("#jt").innerHTML=h+"</tbody>";
+  $$("#jt tr.click").forEach(tr=>tr.onclick=()=>{JVIEW=JVIEW===tr.dataset.j?"":tr.dataset.j; drawJ(); $("#jm").scrollIntoView({behavior:"smooth",block:"start"})});
+  const opts=[...new Set(R.map(m=>m.fil+"|"+m.jk))].sort();
+  $("#jj").innerHTML=`<option value="">Barchasi</option>`+opts.map(o=>`<option value="${esc(o)}">${esc(o.replace("|"," · "))}</option>`).join("");
+  if(!opts.includes(JVIEW)) JVIEW="";
+  $("#jj").value=JVIEW;
+  drawJM();
+}
+function drawJM(){
+  const q=$("#jq").value.trim().toLowerCase(), hv=$("#jh").value;
+  const L=jrows().filter(m=>{
+    if(JVIEW&&m.fil+"|"+m.jk!==JVIEW) return false;
+    if(q&&!(m.kod+" "+m.nom).toLowerCase().includes(q)) return false;
+    if(hv==="birga") return m.jbirga.length>0;
+    if(hv==="kirmagan") return m.jh!=="ikkalasi";
+    return !hv||m.jh===hv;
+  }).sort((a,b)=>JTAR[a.jh]-JTAR[b.jh]||b.qarz-a.qarz);
+  JLIST=L;
+  const lim=600;
+  let h=`<thead><tr><th>Mijoz</th><th>Juftlik</th><th>Agentlar visiti (dekabr)</th><th>Juftlik holati</th><th>Zadacha</th><th class="n">Qarz (ro'yxat)</th></tr></thead><tbody>`;
+  h+=L.slice(0,lim).map(m=>`<tr class="click" data-kod="${esc(m.kod)}"><td><div class="strong" style="color:var(--ink)">${esc(m.nom)}</div><div class="code">${esc(m.kod)} · ${esc(m.fil)}</div></td>
+    <td class="code">${esc(m.jk)}</td>
+    <td>${m.juft.map(a=>{const k=m.ak[a]||[]; return `<div style="font-size:.82rem;margin:1px 0"><span class="tag ${k.length?"t-grn":"t-red"}">${esc(agShort(a))}</span> ${k.length?esc(k.map(dd).join(", ")):`<span class="code">kirmagan</span>`}</div>`}).join("")}</td>
+    <td>${jholat(m)}${m.jbirga.length?`<div class="code" style="margin-top:3px">birga: ${esc(m.jbirga.map(dd).join(", "))}</div>`:""}</td>
+    <td><div style="font-size:.82rem">${esc(m.zad)}</div>${holatTag(m)}</td><td class="n">${usd(m.qarz)}</td></tr>`).join("");
+  if(!L.length) h+=`<tr><td colspan="6" class="empty">Mos mijoz topilmadi</td></tr>`;
+  $("#jm").innerHTML=h+"</tbody>";
+  $("#jcnt").innerHTML=`<b style="color:var(--ink)">${fmt(L.length)}</b> ta mijoz`+(L.length>lim?` · birinchi ${lim} tasi ko'rsatildi (Excel'da hammasi)`:"");
+  $$("#jm tr.click").forEach(tr=>tr.onclick=()=>openDr(tr.dataset.kod));
+}
+function jexcel(){
+  const data=JLIST.map(m=>{const r={"Filial":m.fil,"Klient kodi":m.kod,"Klient nomi":m.nom,"Juftlik":m.jk};
+    m.juft.forEach((a,i)=>{r[`Agent ${i+1}`]=D.agentlar[a]||a; r[`Agent ${i+1} visit kunlari`]=(m.ak[a]||[]).map(dd).join(", ")||"kirmagan"});
+    return Object.assign(r,{"Juftlik holati":m.jh==="ikkalasi"?"Ikkalasi kirgan":m.jh==="qisman"?"Faqat "+m.jkir.join(", "):"Hech kim","Bir kunda birga":m.jbirga.map(dd).join(", "),
+      "Kirmagan agent":m.jyoq.map(a=>D.agentlar[a]||a).join(", "),"Zadacha":m.zad,"Zadacha holati":!m.v?"Visit yo'q":m.bajardi?"Bajarildi":"Kelishuv","Qarz (ro'yxat) $":m.qarz});});
+  if(!data.length||!window.XLSX) return;
+  const keys=[...new Set(data.flatMap(Object.keys))], ws=XLSX.utils.json_to_sheet(data,{header:keys});
+  ws["!cols"]=keys.map(k=>({wch:Math.min(40,Math.max(10,k.length+2))}));
+  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,"Juftliklar"); XLSX.writeFile(wb,"Juftliklar_"+(FIL||"barcha")+"_"+TODAY+".xlsx");
+}
+
 /* ---------------- agentlar ---------------- */
 function drawA(){
   const R=rows(), codes=new Set(R.map(m=>m.kod));
@@ -459,11 +563,11 @@ $("#vxl").onclick=()=>excel(VLIST,"Zadacha_vadalar_"+(FIL||"barcha")+"_"+TODAY);
 function drawFils(){
   const f=[...new Set(D.mijozlar.map(m=>m.fil))].sort();
   $("#fils").innerHTML=["",...f].map(x=>`<button class="chip ${x===FIL?"on":""}" data-f="${esc(x)}">${x||"Barchasi"}</button>`).join("");
-  $$("#fils .chip").forEach(b=>b.onclick=()=>{FIL=b.dataset.f; VIEWF={}; store.set("zd_fil",FIL); drawFils(); drawAll()});
+  $$("#fils .chip").forEach(b=>b.onclick=()=>{FIL=b.dataset.f; VIEWF={}; JVIEW=""; store.set("zd_fil",FIL); drawFils(); drawAll()});
 }
 let TAB="umumiy";
-function tab(t){TAB=t; store.set("zd_tab",t); $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t)); ["umumiy","mijoz","vada","agent"].forEach(x=>$("#t-"+x).classList.toggle("hide",x!==t)); drawAll();}
-function drawAll(){selFill(); kpis(); groupTable(); zadTable(); drawM(); drawV(); if(TAB==="agent") drawA();}
+function tab(t){TAB=t; store.set("zd_tab",t); $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t)); ["umumiy","mijoz","vada","juft","agent"].forEach(x=>$("#t-"+x).classList.toggle("hide",x!==t)); drawAll();}
+function drawAll(){selFill(); kpis(); groupTable(); zadTable(); drawM(); drawV(); const jq=jrows().filter(m=>m.jh==="qisman").length; $("#c-juft").textContent=jq||""; if(TAB==="juft") drawJ(); if(TAB==="agent") drawA();}
 function init(){
   $("#meta").textContent=`Yangilangan ${D.yangilangan} · oxirgi visit ${dd(D.oxirgi_visit)}`;
   $("#foot").innerHTML=`Manba: ${D.manba.map(esc).join(", ")}.<br>Qoidalar: "Qarzini 0 qiling" — hozirgi qarz $${D.qoida.qarz_yopildi_usd} dan kam; "30% to'lov" — dekabr to'lovi ostatkaning ${D.qoida.tolov_ulushi_30*100}% idan ko'p; "Ostatka oling" — ostatka olingan. Ostatka qarzga yetgan — ostatka ≥ hozirgi qarz.`;
@@ -472,6 +576,8 @@ function init(){
   $$("#tabs button").forEach(b=>b.onclick=()=>{if(b.dataset.t!=="mijoz") VIEWF={}; tab(b.dataset.t)});
   ["#q","#fa","#fz","#fh"].forEach(s=>$(s).addEventListener(s==="#q"?"input":"change",drawM));
   ["#vf","#va"].forEach(s=>$(s).onchange=drawV);
+  $("#jq").addEventListener("input",drawJM); $("#jh").onchange=drawJM; $("#jj").onchange=()=>{JVIEW=$("#jj").value; drawJ()};
+  $("#jxl").onclick=jexcel;
   $("#reset").onclick=()=>{$("#q").value="";$("#fa").value="";$("#fz").value="";$("#fh").value="";VIEWF={};drawM()};
   tab(store.get("zd_tab")||"umumiy");
 }
