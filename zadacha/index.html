@@ -273,6 +273,7 @@ function prepare(d){
     m.agents=[...new Set([...m.dv,...m.ock])];
     m.lastIz=m.iz.length?m.iz[m.iz.length-1]:null;
     m.hq=m.v?m.v.hq:m.qarz;
+    m.iz.forEach(z=>{if(z.vada&&(!m.vada||z.vada>m.vada)) m.vada=z.vada;});
     m.vadaOtgan=!!(m.vada&&m.vada<TODAY&&m.v&&m.v.hq>d.qoida.qarz_yopildi_usd);
     m.izohsiz=izs.has(m.kod);
     m.ak=m.ak||{};
@@ -448,7 +449,7 @@ function drawV(){
   let cur="";
   for(const m of L){
     if(m.vada!==cur){cur=m.vada; const lbl=cur<TODAY?"o'tgan":cur===TODAY?"bugun":""; h+=`<tr class="grp"><td colspan="7">${dd(cur)}.${cur.slice(0,4)} ${lbl?`· ${lbl}`:""} · ${L.filter(x=>x.vada===cur).length} ta</td></tr>`;}
-    const z=[...m.iz].reverse().find(z=>z.vada)||m.lastIz;
+    const z=[...m.iz].reverse().find(z=>z.vada===m.vada)||m.lastIz;
     h+=`<tr class="click" data-kod="${esc(m.kod)}"><td>${vadaTag(m)}</td><td><div class="strong" style="color:var(--ink)">${esc(m.nom)}</div><div class="code">${esc(m.kod)} · ${esc(m.fil)}</div></td><td class="code">${esc(m.agents.join(", "))}</td><td class="n">${m.v?usd(m.v.ost):""}</td><td class="n">${m.v&&m.v.tol?usd(m.v.tol):""}</td><td class="n strong">${m.v?usd(m.v.hq):usd(m.qarz)}</td><td><div class="izt"><span class="code">${esc(z.agent.split(" ")[0])} ${dd(z.sana)}:</span> ${esc(z.t)}</div></td></tr>`;
   }
   if(!L.length) h+=`<tr><td colspan="7" class="empty">Bu ko'rinishda va'da yo'q</td></tr>`;
