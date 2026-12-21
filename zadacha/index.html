@@ -571,7 +571,7 @@ function tab(t){TAB=t; store.set("zd_tab",t); $$("#tabs button").forEach(b=>b.cl
 function drawAll(){selFill(); kpis(); groupTable(); zadTable(); drawM(); drawV(); const jq=jrows().filter(m=>m.jh==="qisman").length; $("#c-juft").textContent=jq||""; if(TAB==="juft") drawJ(); if(TAB==="agent") drawA();}
 function init(){
   $("#meta").textContent=`Yangilangan ${D.yangilangan} · oxirgi visit ${dd(D.oxirgi_visit)}`;
-  $("#foot").innerHTML=`Manba: ${D.manba.map(esc).join(", ")}.<br>Qoidalar: "Qarzini 0 qiling" — hozirgi qarz $${D.qoida.qarz_yopildi_usd} dan kam; "30% to'lov" — dekabr to'lovi ostatkaning ${D.qoida.tolov_ulushi_30*100}% idan ko'p; "Ostatka oling" — ostatka olingan. Ostatka qarzga yetgan — ostatka ≥ hozirgi qarz.`;
+  $("#foot").innerHTML=`Manba: ${D.manba.map(esc).join(", ")}.<br>Qoidalar: "Qarzini 0 qiling" — hozirgi qarz $${D.qoida.qarz_yopildi_usd} dan kam; "Ostatka oling" — dekabr to'lovi yoki vazvrati ostatkaning ${Math.round((D.qoida.tolov_ulushi_70||0.7)*100)}% idan ko'p ("30% to'lov" zadachasida to'lov ${Math.round(D.qoida.tolov_ulushi_30*100)}%) yoki qarz yopilgan. Ostatka qarzga yetgan — ostatka ≥ hozirgi qarz.`;
   const f=store.get("zd_fil"); if(f&&D.mijozlar.some(m=>m.fil===f)) FIL=f;
   drawFils();
   $$("#tabs button").forEach(b=>b.onclick=()=>{if(b.dataset.t!=="mijoz") VIEWF={}; tab(b.dataset.t)});
