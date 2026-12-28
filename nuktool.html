@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Nuktool — agent visitlari</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -66,6 +67,16 @@ tbody tr{cursor:pointer} tbody tr:hover,tr.sel{background:var(--accent-soft)}
 .pop dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:6px 0;font-size:12px}
 .pop dt{color:var(--muted)} .pop dd{margin:0}
 .pop a{color:var(--accent);font-weight:600}
+.num-ic.kes{box-shadow:0 0 0 3px #7a1fa2}
+.pill.kes{background:#f1e4f7;color:#7a1fa2}
+button.pill{border:0;cursor:pointer;font-family:inherit}
+.pop dd.kesd{color:#7a1fa2;font-weight:600}
+#muammo{display:flex;flex-direction:column;gap:8px}
+#muammo .mh{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+#muammo .mrow{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:baseline;border-top:1px solid var(--line);padding-top:6px}
+#muammo .ma{border:0;background:none;padding:0;font:700 13px var(--font-body);color:var(--accent);cursor:pointer;text-align:left}
+#muammo .ml{font-size:12px;color:var(--muted)}
+#muammo .mb{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
 @media (max-width:860px){.app{grid-template-columns:1fr;padding:10px 14px}#map{height:55vh}}
 </style>
 </head>
@@ -79,13 +90,14 @@ tbody tr{cursor:pointer} tbody tr:hover,tr.sel{background:var(--accent-soft)}
     <div class="card fields">
       <div><label class="f" for="vil">Viloyat</label><select id="vil"></select></div>
       <div><label class="f" for="agent">Agent</label><select id="agent"></select></div>
-      <div><label class="f" for="week">Hafta</label><select id="week"><option value="A">A hafta (23.11, 07.12, …)</option><option value="B">B hafta (30.11, 14.12, …)</option><option value="all">Ikkala hafta</option></select></div>
+      <div><label class="f" for="week">Hafta</label><select id="week"><option value="A">A hafta (21.12, 04.01, 18.01, …)</option><option value="B">B hafta (28.12, 11.01, 25.01, …)</option><option value="all">Ikkala hafta</option></select></div>
       <div><label class="f" id="daysLbl">Kun</label><div class="days" id="days" role="group" aria-labelledby="daysLbl"></div></div>
       <label class="chk" for="route"><input type="checkbox" id="route" checked> Marshrut chizig'i</label>
       <label class="chk" for="kmlab"><input type="checkbox" id="kmlab" checked> Nuqtalar orasidagi km</label>
       <label class="chk" for="others"><input type="checkbox" id="others"> Shu kuni boshqa agentlar (kulrang)</label>
     </div>
     <div class="card"><div class="stats" id="stats"></div></div>
+    <div class="card" id="muammo"></div>
     <div class="card fields">
       <button class="btn" id="road" type="button">Yo'l bo'yicha masofani hisoblash</button>
       <button class="btn sec" id="fit" type="button">Nuqtalarga moslash</button>
@@ -109,21 +121,22 @@ tbody tr{cursor:pointer} tbody tr:hover,tr.sel{background:var(--accent-soft)}
   </main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script id="data" type="application/json">{"a":[["Nuktool","Ibrayimov Naurizbek NK07","Ockean, Tools","NK07"]],"c":[["NKT0222","Ilhamjan Ametov Duysenbaevich YaTT (Gone qala)",42.463677,59.58962,0,"Y","Qoraqalpogiston Respublikasi",null],["NKT0223","PERDEBAY JUMAMURATOV YaTT",42.415849,59.426348,0,"Y","Xojayli Shahar",null]],"v":[[0,0,3,"1x1"],[0,1,3,"1x1"]]}</script>
+<script id="data" type="application/json">{"a":[["Nuktool","Ibrayimov NK07 Naurizbek","Ockean, Tools","NK07"]],"c":[["NKT0100","Ozod aka Qanglikol",42.840091,59.005276,0,"Y","Qangliko`l",null],["NKT0152","ООО \"BEGISBEK-TEMUR\"Qo?ldas aka",42.826432,59.010003,0,"Y","Qaniko`l",null],["NKT0124","''SHarofat og'a Qanliko'l  ''",42.824787,59.008941,0,"Y","Qaniko`l",null],["NKT0060","IDEAL STROY QO'NG'RAT",43.042219,58.856426,0,"Y","Qo'ng'irot",null],["NKT0219","Legenda Sovda o’rayi",43.048186,58.835099,0,"Y","Qo’ngrat",null],["NKT0024","KUANISH STROY MCHJ Quvonch aka",43.048711,58.837103,0,"Y","Qo'ng'irot",null],["NKT0157","ООО \"JAMSHID JAHONGIR QO'NG'IROT\"Ruslan aka",43.05015,58.834063,0,"Y","Qo'ng'irot",null],["NKT0182","ЧП \"DJ MURA\" Murad aka",43.050682,58.834535,0,"Y","Qo'ng'irot",null],["NKT0016","DJ BEK XK Bektilue aka",43.050795,58.8349,0,"Y","Qo'ng'irot",null],["NKT0070","Kungrat  Sharof Aka",43.050732,58.8363,0,"Y","Qo'ng'irot",null],["NKT0119","SANJAR AKA QO'NG'RAT",43.051557,58.838411,0,"Y","Qo'ng'irot",null],["NKT0209","Quvonch aka Qo'ng'irot",43.051265,58.838359,0,"Y","Qo'ng'irot",null],["NKT0207","Alisher aka Qo'ng'irot",43.050941,58.838112,0,"Y","Qo'ng'irot",null],["NKT0017","DONATE XK Rahim aka",43.051086,58.838841,0,"Y","Qo'ng'irot",null],["NKT0028","YEREJEPOV AXMET MCHJ AXMET AKA",43.050663,58.839044,0,"Y","Qo'ng'irot",null],["NKT0013","ASAD-AZIZ STROY  MCHJ( Azizbek aka)",43.071217,58.903423,0,"Y","",null],["NKT0230","DJANABAYEV ALIMJAN QUANISHBAYEVICH YATT",43.040593,58.844174,0,"Y","Qonirat tumani",null],["NKT0025","NUKUS ISFANDIYORXON TRADE MCHJ Zokir aka",42.407323,59.63332,0,"Y","Nukus shahar",null],["NKT0078","MATMURATOV SHARAPAT YEREJEPOVICH ( Farxod aka )",42.408333,59.635617,0,"Y","Nukus shahar",null],["NKT0168","ООО \"RINAT NO`KIS\" Marat aka",42.40807,59.635632,0,"Y","Nukus shahar",null],["NKT0146","YTT YEMBERDIEVA RITA ( Rita opa)",42.407923,59.635672,0,"Y","Nukus shahar",null],["NKT0006","'' MAKE STROY ''  MIRATDIN OG'A",42.383305,59.622048,0,"Y","Nukus shahar",null],["NKT0051","DAVLETOV ZAFAR YATT (Rovshanbek aka )",42.346574,59.58883,0,"Y","Taxyatash",null],["NKT0102","Poʻlat aka Taxiyatosh",42.338999,59.571771,0,"Y","Taxyatash",null],["NKT0150","ООО \"BAXTBEK JAXONGIR MARKET\"(Salamat aka )",42.334211,59.578259,0,"Y","Taxyatash",null],["NKT0204","SHUHRAT TAXYATOSH",42.333195,59.580327,0,"Y","Taxyatash",null],["NKT0178","ООО \"XOJIBEK TAXIATASH\"(Fayzullo aka )",42.332013,59.581371,0,"Y","Taxyatash",null],["NKT0139","XK MAMUR ISLOMOVICH (RAXMATILLO)",42.333645,59.587688,0,"Y","Taxyatash",null],["NKT0022","IMARATSTROY MCHJ( Alisher aka)",42.410308,59.457408,0,"Y","Xo`jeli",null],["NKT0127","STROY KURAND ( Ulug?bek aka)",42.40977,59.45694,0,"Y","Xo`jeli",null],["NKT0018","EMIR-SANTEXNIKA MCHJ Umidjon aka",42.411781,59.453769,0,"Y","Xo`jeli",null],["NKT0104","Pristij stroy dom ( Ulug?bek aka)",42.411277,59.453787,0,"Y","Xo`jeli",null],["NKT0113","Qurilish mollari dokoni 7 Sharofiddin aka",42.417685,59.437136,0,"Y","Xo`jeli",null],["NKT0116","ROMA STROY DOM (Marat aka )",42.416507,59.429283,0,"Y","Xo`jeli",null],["NKT0223","PERDEBAY JUMAMURATOV YaTT",42.415849,59.426348,0,"Y","Xojayli Shahar",null],["NKT0023","IMARATSTROY MCHJ( Alisher aka) 2- dokon",42.416953,59.443708,0,"Y","Xo`jeli",null],["NKT0186","ЧП \"STROY MARKET SHOMANAY\"( Rustam aka)",42.638729,58.921956,0,"Y","Shumanay",null],["NKT0148","Жумабика опа 3087 SHUMANAY",42.639694,58.922073,0,"Y","Shumanay",null],["NKT0138","XK JOLDASOV RAHMON ( RAHMON AKA)",42.640286,58.920431,0,"Y","Chimboy",null],["NKT0184","ЧП \"KARAVAN SARAY SHOMANAY\"(Ulug?bek aka)",42.641991,58.920616,0,"Y","Shumanay",null],["NKT0175","ООО \"STROYKA VORAQ BALGA\" Umrzoq aka",42.517315,59.60487,0,"Y","Nukus shahar",null],["NKT0147","Zakir aka ?roq bal?a",42.525568,59.621768,0,"Y","Nukus shahar",null],["NKT0037","Altinbek aka VORAQ BALGA",42.525341,59.623787,0,"Y","Nukus shahar",null],["NKT0216","Jubatxan QURILISH MOLLARI",42.567753,59.655532,0,"Y","Nukus",null],["NKT0154","ООО \"DOSLIQ SAWDA\" ( Sirojiddin aka)",42.679958,59.727345,0,"Y","Xalqobod",null],["NKT0226","GOGO-KAMON (Najimatdin aga)",42.680188,59.727644,0,"Y","Xalqabad shahar",null],["NKT0109","Qurilish mollari",42.680239,59.727291,0,"Y","Xalqobod",null],["NKT0225","ALPAMIS AYXAN ЧП (Azat aga)",42.685023,59.72821,0,"Y","Xalqabad shahar",null],["NKT0161","ООО \"MUXAMMED JADIGEROV\"( Salamat aka)",42.691944,59.728886,0,"Y","Xalqobod",null],["NKT0026","QURILIS ABAT MAKAN MCHJ( Jenisbek aka)",42.772661,59.607806,0,"Y","",null],["NKT0081","MCHJ KEGEYLI  YESEMURAT (Yesemurat og'a )",42.773057,59.608471,0,"Y","Kegeyli",null],["NKT0038","Amina Arman Mchj ( Ulzoda opa )",42.774224,59.604372,0,"Y","",null],["NKT0187","ЧП \"STROY MARKET-UNIVERSAL\"(Azamat aka)",43.030623,60.017167,0,"Y","Qarao`zak",null],["NKT0011","ABBAS STROY MCHJ( Abbos aka)",43.030641,60.017144,0,"Y","Qarao`zak",null],["NKT0010","'' XAMID STROY MARKET ''  Sultan og'a",43.019698,60.286607,0,"Y","Taxtako`pir",null],["NKT0052","DJIEMURATOV GULMURAT PERDEBAEVICH( Gulmurat aka)",43.019741,60.286817,0,"Y","Taxtako`pir",null],["NKT0002","'' BAXTBERGAN OG'A ''  TAXTAKUPIR",43.019881,60.287724,0,"Y","Taxtako`pir",null],["NKT0229","MONTIY STROY MCHJ ABBAS STROY TAXTA (Aman aga)",43.01843,60.290802,0,"Y","Taxtakopir tumani",null],["NKT0166","ООО \"QALALIQ QURILIS BAZASI\"(Rustam aka)",43.018406,60.291886,0,"Y","Taxtako`pir",null],["NKT0117","Ruslan Og'a Sarancha 5005",42.448568,59.563811,0,"Y","Nukus shahar",null],["NKT0142","YATT JAKSILIKOV AYMURZA BEKMIRZA UG?LI ( Marat aka)",42.449698,59.565742,0,"Y","Nukus shahar",null],["NKT0015","DARKHAN NUKUS МЧЖ Shokir aka",42.460944,59.58622,0,"Y","Nukus shahar",null],["NKT0180","СП \"DEMESIN-INABAT\" Demisin aka",42.461165,59.586644,0,"Y","Nukus shahar",null],["NKT0027","STROY GO`NE QALA MCHJ Nurmuhammad aka",42.461579,59.58751,0,"Y","Nukus shahar",null],["NKT0224","NURBEK XOJAMURATOV YaTT (Gone qala)",42.463053,59.587995,0,"Y","Nukus Shahar",null],["NKT0101","P?LAT A?A 9222",42.46351,59.589769,0,"Y","Nukus shahar",null],["NKT0222","Ilhamjan Ametov Duysenbaevich YaTT (Gone qala)",42.463677,59.58962,0,"Y","Qoraqalpogiston Respublikasi",null],["NKT0088","NUKUS STROY",42.465203,59.591043,0,"Y","Nukus shahar",null],["NKT0083","MCHJ SALOM-OTA NUR",42.470089,59.567354,0,"Y","Nukus shahar",null],["NKT0080","MCHJ EKSKLUZIB Yevro Stroy",42.469341,59.602584,0,"Y","Nukus shahar",null],["NKT0079","MCHJ (Gavhor stroy market)nukus",42.470512,59.602328,0,"Y","Nukus shahar",null],["NKT0035","AJINYOZ STROY YURFAK",42.45015,59.624143,0,"Y","Nukus shahar",null],["NKT0163","ООО \"NUKUS STROY MARKET\" Ozod aka",42.443094,59.626712,0,"Y","Nukus shahar",null],["NKT0151","ООО \"BAYRAM-NURLAN\"( Bayram aka ) ШарБазар",42.444627,59.633053,0,"Y","Nukus shahar",null],["NKT0130","TANIRBERGENOV JIYENBAY KARJAUBAYEVICH ( Botir aka)",42.596922,59.541375,0,"Y","Nukus rayon",null],["NKT0072","MAFTUNA XOJAYLI SAVDO ( Sanjar aka )",42.597107,59.541236,0,"Y","Nukus tuman",null],["NKT0177","ООО \"TOREGALI AYDANA\" ( jarash aka )",42.930935,59.784553,0,"Y","Chimboy",null],["NKT0208","To'ra Stroy (Jaras chimboy)",42.931799,59.78147,0,"Y","Chimboy",null],["NKT0029","“Erpolat-Dilnura”OOO",42.930477,59.773447,0,"Y","Chimboy",null],["NKT0009","'' SHIMBAY SANTEXNIK HAM ELEKTRIK  SERVIS ''",42.930905,59.772707,0,"Y","Chimboy",null],["NKT0042","ARZUOV ILXAM MAXMUDOVICH ( Navro?z aka)",42.9311,59.772713,0,"Y","Chimboy",null],["NKT0030","“Nurlan-aqilbekstroy” (Nurlan aka)",42.931057,59.773143,0,"Y","Chimboy",null],["NKT0115","RAHMETOV SAGINBAY чп SGINBAY AKA",42.931349,59.773304,0,"Y","Chimboy",null],["NKT0034","AJINIYAZ JASURBEK (Berdaq aka )",42.931329,59.772383,0,"Y","Chimboy",null],["NKT0085","NARGIZ OPA CHIMBAY",42.931787,59.771534,0,"Y","Chimboy",null],["NKT0137","XILAL AKA CHIMBOY",42.931582,59.771116,0,"Y","Chimboy",null],["NKT0188","Чп AYBEK (Oybek aka)",42.93207,59.772326,0,"Y","Chimboy",null],["NKT0190","ЧП ZO'R STROY ( PARAXAT AKA)",42.932113,59.772502,0,"Y","Chimboy",null],["NKT0008","'' RAXMAN OG'A  SHIMBOY  ''",42.932302,59.774173,0,"Y","Chimboy",null],["NKT0050","Chimboy Rufat aka",42.932381,59.774546,0,"Y","Chimboy",null],["NKT0031","“Rahim-qurulishsavdo” (Karamat)",42.932915,59.774768,0,"Y","Chimboy",null],["NKT0141","XOLMUROD NAVBAXOR ( Xolmurod aka )",42.933165,59.775107,0,"Y","Chimboy",null],["NKT0134","UBAYDULLA-UBEK ( Ubaydullo aka)",42.933193,59.774465,0,"Y","Chimboy",null],["NKT0227","LYUKS CHIMBAY STROY (Raxim aga)",42.933872,59.774303,0,"Y","Chimboy shahar",null],["NKT0021","ILHAM SANTEX MCHJ Ilhom aka",42.934261,59.772105,0,"Y","Chimboy",null],["NKT0153","ООО \"DARINA-KANAT\" Omongeldi aka",42.935079,59.772893,0,"Y","Chimboy",null],["NKT0199","Mega stroy1010",42.432107,59.612673,0,"Y","AG'ACH BAZOR",null],["NKT0189","Чп FAYZULLAYEV KYULMJAY ( Kyulmjay aka)",42.432313,59.612551,0,"Y","Nukus shahar",null],["NKT0058","GRANT STROY GOLDEN  AMAN OG'A",42.434093,59.612066,0,"Y","Nukus shahar",null],["NKT0055","FAYZULLAYEV JALGASBAY SHUKIRBAYEVICH( Jalgasbay aka )",42.434366,59.613392,0,"Y","Nukus shahar",null],["NKT0089","Nurjon og?a 6 magazin",42.434297,59.613679,0,"Y","Nukus shahar",null],["NKT0054","DUSENBAYEVA AYDANA ( Aydana opa )",42.434263,59.613851,0,"Y","Nukus shahar",null],["NKT0132","Timur aka 8 magazin",42.43435,59.614159,0,"Y","Nukus shahar",null],["NKT0179","ООО \"XOZ MAG MEGA\"(Uzoqboy aka)",42.434428,59.614186,0,"Y","Nukus shahar",null],["NKT0170","ООО \"RUSLAN UNIVERSALSERVIS\" (Аллаяр Ака)",42.434361,59.614338,0,"Y","Nukus shahar",null],["NKT0082","MCHJ Og'ach bozar 15 magazin (Maxsud aka)",42.434185,59.614271,0,"Y","Nukus shahar",null],["NKT0092","Og'ach bazar (Soparvay Og'a)",42.434224,59.614307,0,"Y","Nukus shahar",null],["NKT0091","OG'ACH BAZAR ( MANSUR 4677)",42.434239,59.614446,0,"Y","Nukus shahar",null],["NKT0062","Janar Opa \"MEGA OBOY\"",42.434538,59.614925,0,"Y","Nukus shahar",null],["NKT0093","Og'ach bozaryoni(Olik og'a 17 magazin)MCHJ",42.434485,59.61493,0,"Y","Nukus shahar",null],["NKT0090","Nurxat Taza A?och bazar",42.434387,59.61492,0,"Y","Nukus shahar",null],["NKT0203","Knauf Islom aka",42.434137,59.615873,0,"Y","Nukus shahar",null],["NKT0231","AYAZBAY MCHJ (Gulzar apa)",42.371876,59.626201,0,"Y","Nukus",null],["NKT0232","STROY KAPITAL DOS MCHJ (Quanish aga)",42.475139,59.574849,0,"Y","Nukus",null]],"v":[[0,0,3,"1x1"],[0,1,3,"1x1"],[0,2,3,"1x1"],[0,3,3,"1x1"],[0,4,3,"1x1"],[0,5,3,"1x1"],[0,6,3,"1x1"],[0,7,3,"1x1"],[0,8,3,"1x1"],[0,9,3,"1x1"],[0,10,3,"1x1"],[0,11,3,"1x1"],[0,12,3,"1x1"],[0,13,3,"1x1"],[0,14,3,"1x1"],[0,15,3,"1x1"],[0,16,3,"1x1"],[0,17,6,"1x1"],[0,18,6,"1x1"],[0,19,6,"1x1"],[0,20,6,"1x1"],[0,21,6,"1x1"],[0,22,6,"1x1"],[0,23,6,"1x1"],[0,24,6,"1x1"],[0,25,6,"1x1"],[0,26,6,"1x1"],[0,27,6,"1x1"],[0,28,6,"1x1"],[0,29,6,"1x1"],[0,30,6,"1x1"],[0,31,6,"1x1"],[0,32,6,"1x1"],[0,33,6,"1x1"],[0,34,6,"1x1"],[0,35,6,"1x1"],[0,36,6,"1x1"],[0,37,6,"1x1"],[0,38,6,"1x1"],[0,39,6,"1x1"],[0,40,1,"1x1"],[0,41,1,"1x1"],[0,42,1,"1x1"],[0,43,1,"1x1"],[0,44,1,"1x1"],[0,45,1,"1x1"],[0,46,1,"1x1"],[0,47,1,"1x1"],[0,48,1,"1x1"],[0,49,1,"1x1"],[0,50,1,"1x1"],[0,51,1,"1x1"],[0,52,1,"1x1"],[0,53,1,"1x1"],[0,54,1,"1x1"],[0,55,1,"1x1"],[0,56,1,"1x1"],[0,57,1,"1x1"],[0,58,1,"1x1"],[0,59,5,"1x1"],[0,60,5,"1x1"],[0,61,5,"1x1"],[0,62,5,"1x1"],[0,63,5,"1x1"],[0,64,5,"1x1"],[0,65,5,"1x1"],[0,66,5,"1x1"],[0,67,5,"1x1"],[0,68,5,"1x1"],[0,69,5,"1x1"],[0,70,5,"1x1"],[0,71,5,"1x1"],[0,72,5,"1x1"],[0,73,5,"1x1"],[0,74,5,"1x1"],[0,75,5,"1x1"],[0,76,2,"1x1"],[0,77,2,"1x1"],[0,78,2,"1x1"],[0,79,2,"1x1"],[0,80,2,"1x1"],[0,81,2,"1x1"],[0,82,2,"1x1"],[0,83,2,"1x1"],[0,84,2,"1x1"],[0,85,2,"1x1"],[0,86,2,"1x1"],[0,87,2,"1x1"],[0,88,2,"1x1"],[0,89,2,"1x1"],[0,90,2,"1x1"],[0,91,2,"1x1"],[0,92,2,"1x1"],[0,93,2,"1x1"],[0,94,2,"1x1"],[0,95,2,"1x1"],[0,96,4,"1x1"],[0,97,4,"1x1"],[0,98,4,"1x1"],[0,99,4,"1x1"],[0,100,4,"1x1"],[0,101,4,"1x1"],[0,102,4,"1x1"],[0,103,4,"1x1"],[0,104,4,"1x1"],[0,105,4,"1x1"],[0,106,4,"1x1"],[0,107,4,"1x1"],[0,108,4,"1x1"],[0,109,4,"1x1"],[0,110,4,"1x1"],[0,111,4,"1x1"],[0,112,5,"1x1"],[0,113,5,"1x1"]]}</script>
 <script>
 (function(){
 const D=JSON.parse(document.getElementById('data').textContent);
-const SRC="Nuktool · 1 agent · 2 visit · plan 19.11.2026 holatiga";
+const SRC="Nuktool · 1 agent · 114 visit · plan 28.12.2026 holatiga (DuselUp)";
 const NOSALDO=true;
 const BACK="index.html";
 const ROWS=D.v.map(([a,c,day,wk])=>{const A=D.a[a],C=D.c[c];return{vil:A[0],agent:A[1],loyiha:A[2],kod:A[3],code:C[0],name:C[1],lat:C[2],lon:C[3],saldo:C[4]||0,faol:C[5],hudud:C[6],distr:C[7],day,wk};});
 const DAYS=[{d:1,s:'Du',l:'Dushanba'},{d:2,s:'Se',l:'Seshanba'},{d:3,s:'Chor',l:'Chorshanba'},{d:4,s:'Pay',l:'Payshanba'},{d:5,s:'Ju',l:'Juma'},{d:6,s:'Sha',l:'Shanba'}];
 const DAYCOL={1:'#2f6fd6',2:'#d6492f',3:'#1f9a6b',4:'#9a4fd0',5:'#d99412',6:'#13a3b8'};
-const WK={'1x1':'har hafta','2x1A':'2 haftada 1 (A)','2x1B':'2 haftada 1 (B)','2x1':'2 haftada 1','4x1':'4 haftada 1'};
+const WK={'1x1':'har hafta','2x1A':'2 haftada 1 (A)','2x1B':'2 haftada 1 (B)','2x1':'2 haftada 1','4x1':'4 haftada 1','4x1A':'4 haftada 1 (A haftalardan biri)','4x1B':'4 haftada 1 (B haftalardan biri)'};
 const $=id=>document.getElementById(id);
 const fmt=(n,d=2)=>Number(n).toLocaleString('ru-RU',{minimumFractionDigits:0,maximumFractionDigits:d});
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let state={vil:null,agent:null,day:1,sel:null,week:'A'},road=null; // road: {key, legs:[km], total, geo}
+const WEEK0=(()=>{const t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()-((t.getDay()+6)%7));return Math.round((t-new Date(2026,10,23))/6048e5)%2===0?'A':'B';})();
+let state={vil:null,agent:null,day:1,sel:null,week:WEEK0},road=null; // road: {key, legs:[km], total, geo}
 const km=(a,b)=>{const p=Math.PI/180,dla=(b.lat-a.lat)*p,dlo=(b.lon-a.lon)*p;const h=Math.sin(dla/2)**2+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(dlo/2)**2;return 12742*Math.asin(Math.sqrt(h));};
 function order(pts){ // eng yaqin qo'shni: g'arbdagi nuqtadan boshlab
   if(pts.length<2)return pts.slice();
@@ -148,10 +161,11 @@ const legend=L.control({position:'bottomleft'});legend.onAdd=()=>{const d=L.DomU
 map.setView([40.5,66.5],6);
 const markers=new Map();
 // ---- data helpers
-const inWeek=r=>state.week==='all'||r.wk==='1x1'||r.wk==='2x1'+state.week||!String(r.wk).startsWith('2x1');
+const inWeek=r=>state.week==='all'||!/[AB]$/.test(String(r.wk))||String(r.wk).endsWith(state.week);
 const agentRows=()=>ROWS.filter(r=>r.vil===state.vil&&r.agent===state.agent&&inWeek(r));
 function current(){ // kun tanlansa — marshrut tartibida
-  const rows=agentRows().filter(r=>!state.day||r.day===state.day);
+  const KM=kesMap();
+  const rows=agentRows().filter(r=>!state.day||r.day===state.day).map(r=>(r._kes=kes(r,KM),r)).filter(r=>!state.kesOnly||r._kes.length);
   const res=[];
   DAYS.forEach(x=>{if(state.day&&x.d!==state.day)return;
     const dr=rows.filter(r=>r.day===x.d);const withC=order(dr.filter(r=>r.lat!=null));const noC=dr.filter(r=>r.lat==null);
@@ -159,6 +173,25 @@ function current(){ // kun tanlansa — marshrut tartibida
     noC.forEach(r=>{r._n=null;r._prev=null;res.push(r);});
   });
   return res;
+}
+const pset=s=>new Set(String(s||'').split(',').map(x=>x.trim()).filter(Boolean));
+function kesMap(){const m=new Map();ROWS.forEach(r=>{if(r.vil!==state.vil||!inWeek(r))return;const k=r.code+'|'+r.day;if(!m.has(k))m.set(k,[]);m.get(k).push(r);});return m;}
+function kes(r,m){const o=(m||kesMap()).get(r.code+'|'+r.day)||[];const seen=new Set();return o.filter(x=>x.agent!==r.agent&&!seen.has(x.kod)&&seen.add(x.kod)).map(x=>({kod:x.kod,agent:x.agent,loyiha:x.loyiha,bir:[...pset(x.loyiha)].some(p=>pset(r.loyiha).has(p))}));}
+function muammo(){ // tanlangan haftada viloyat agentlari: 15 dan kam kunlar va kesishuvlar
+  const m=kesMap(),ag=new Map();
+  ROWS.forEach(r=>{if(r.vil!==state.vil||!inWeek(r))return;if(!ag.has(r.agent))ag.set(r.agent,{a:r.agent,kod:r.kod,loyiha:r.loyiha,d:{},k:0,kb:0});const g=ag.get(r.agent);
+    (g.d[r.day]=g.d[r.day]||new Set()).add(r.code);const ks=kes(r,m);if(ks.length){g.k++;if(ks.some(x=>x.bir))g.kb++;}});
+  return [...ag.values()].map(g=>({...g,low:DAYS.filter(x=>g.d[x.d]&&g.d[x.d].size<15).map(x=>({d:x.d,n:g.d[x.d].size}))})).sort((a,b)=>a.a.localeCompare(b.a));
+}
+function drawMuammo(){
+  const ms=muammo(),bad=ms.filter(g=>g.low.length||g.k);
+  const wk=state.week==='all'?'ikkala hafta':state.week+' hafta';
+  $('muammo').innerHTML=`<div class="mh">Muammolar (${wk})</div>`+(bad.length?bad.map(g=>`<div class="mrow"><button type="button" class="ma" data-a="${esc(g.a)}">${esc(g.kod)}</button><span class="ml">${esc(g.loyiha)}</span><div class="mb">`
+    +g.low.map(x=>`<button type="button" class="pill bad" data-a="${esc(g.a)}" data-d="${x.d}">${DAYS[x.d-1].s}: ${x.n} ta</button>`).join('')
+    +(g.k?`<button type="button" class="pill kes" data-a="${esc(g.a)}" data-kes="1">Kesishuv: ${g.k}${g.kb?` (bir xil proyekt ${g.kb})`:''}</button>`:'')+`</div></div>`).join('')
+    :`<div class="note">Bu haftada 15 tadan kam kun ham, kesishuv ham yo'q.</div>`)
+    +`<div class="note">Kun 15 tadan kam bo'lsa qizil. Kesishuv — shu kuni shu mijozga boshqa agent ham boradi.</div>`;
+  $('muammo').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{state.agent=b.dataset.a;$('agent').value=state.agent;state.day=b.dataset.d?+b.dataset.d:(b.dataset.kes?0:state.day);state.kesOnly=!!b.dataset.kes;state.sel=null;render(true);});
 }
 const key=()=>state.agent+'|'+state.day+'|'+state.week;
 function fillVil(){const vs=[...new Set(ROWS.map(r=>r.vil))].sort();$('vil').innerHTML=vs.map(v=>`<option>${esc(v)}</option>`).join('');state.vil=vs[0];}
@@ -169,7 +202,7 @@ function drawDays(){
   const tot=agentRows().length;
   const b=(d,lab,n,low,col)=>`<button type="button" data-d="${d}" aria-pressed="${state.day===d}" class="${low?'low':''}">${col?`<span class="sw" style="background:${col}"></span>`:''}${lab}<span class="n">${n}</span></button>`;
   $('days').innerHTML=b(0,'Hafta',tot,false,null)+DAYS.map(x=>b(x.d,x.s,c[x.d].size,c[x.d].size<15,DAYCOL[x.d])).join('');
-  $('days').querySelectorAll('button').forEach(el=>el.onclick=()=>{state.day=+el.dataset.d;state.sel=null;render(true);});
+  $('days').querySelectorAll('button').forEach(el=>el.onclick=()=>{state.day=+el.dataset.d;state.kesOnly=false;state.sel=null;render(true);});
 }
 function stats(rows){
   const coord=rows.filter(r=>r.lat!=null),debt=rows.filter(r=>r.saldo>0),nof=rows.filter(r=>r.faol==='N');
@@ -177,7 +210,7 @@ function stats(rows){
   const rd=road&&road.key===key()?road.total:null;
   const n=rows.length,low=state.day&&n<15;
   let t=[[n,state.day?"Do'konlar (kun)":'Visitlar (hafta)',low?'bad':''],[fmt(line,1)+' km',"To'g'ri chiziq bo'yicha",''],
-    [rd!=null?fmt(rd,1)+' km':'—',"Yo'l bo'yicha",rd!=null?'ok':''],[rows.length-coord.length,'Koordinatasiz',rows.length-coord.length?'warn':'ok'],
+    [rd!=null?fmt(rd,1)+' km':'—',"Yo'l bo'yicha",rd!=null?'ok':''],[rows.length-coord.length,'Koordinatasiz',rows.length-coord.length?'warn':'ok'],[rows.filter(r=>r._kes&&r._kes.length).length,'Kesishgan (boshqa agent ham)',rows.some(r=>r._kes&&r._kes.length)?'bad':'ok'],
     [debt.length+' ta','Qarzli · '+fmt(debt.reduce((s,r)=>s+r.saldo,0)),''],[nof.length,'Nofaol mijoz',nof.length?'bad':'ok']];
   if(NOSALDO)t=t.filter(x=>!String(x[1]).startsWith('Qarzli'));
   $('stats').innerHTML=t.map(x=>`<div class="stat ${x[2]}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')+(state.day?`<div style="grid-column:1/-1">${low?`<span class="pill bad">15 tadan kam: ${15-n} ta yetmaydi</span>`:`<span class="pill ok">15 talik shart bajarilgan</span>`}</div>`:'');
@@ -189,7 +222,7 @@ function popup(r){
   return `<div class="pop"><b>${r._n?r._n+'. ':''}${esc(r.name)}</b><dl><dt>Kod</dt><dd>${esc(r.code)}</dd><dt>Kun</dt><dd>${DAYS[r.day-1].l}, ${WK[r.wk]||esc(r.wk)}</dd>
   ${r._prev!=null?`<dt>Oldingisidan</dt><dd>${fmt(r._prev,1)} km${rl!=null?' (yo\'l: '+fmt(rl,1)+' km)':''}</dd>`:''}
   ${NOSALDO?'':`<dt>Saldo</dt><dd>${fmt(r.saldo)}</dd>`}<dt>Holat</dt><dd>${r.faol==='N'?'<b style="color:#b3261e">Nofaol</b>':'Faol'}</dd><dt>Hudud</dt><dd>${esc(r.hudud||'—')}</dd>
-  <dt>Agentlar</dt><dd>${ag.map(esc).join('<br>')}</dd></dl>${links(r)}</div>`;
+  <dt>Agentlar</dt><dd>${ag.map(esc).join('<br>')}</dd>${r._kes&&r._kes.length?`<dt>Kesishuv</dt><dd class="kesd">Shu kuni yana: ${r._kes.map(x=>esc(x.kod)+' ('+esc(x.loyiha)+(x.bir?', bir xil proyekt':'')+')').join(', ')}</dd>`:''}</dl>${links(r)}</div>`;
 }
 function drawMap(fit){
   gOthers.clearLayers();gRoute.clearLayers();gKm.clearLayers();gPts.clearLayers();markers.clear();
@@ -214,25 +247,25 @@ function drawMap(fit){
   });
   rows.forEach(r=>{
     const big=!NOSALDO&&r.saldo>0,size=state.day?(big?24:20):(big?14:10);
-    const m=state.day?L.marker([r.lat,r.lon],{icon:L.divIcon({className:'',html:`<div class="num-ic ${r.faol==='N'?'nof':''}" style="width:${size}px;height:${size}px;background:${DAYCOL[r.day]}">${r._n||''}</div>`,iconSize:[size,size],iconAnchor:[size/2,size/2]})})
-      :L.circleMarker([r.lat,r.lon],{radius:big?7:5,color:r.faol==='N'?'#b3261e':'#fff',weight:r.faol==='N'?2.5:1,fillColor:DAYCOL[r.day],fillOpacity:.95});
+    const m=state.day?L.marker([r.lat,r.lon],{icon:L.divIcon({className:'',html:`<div class="num-ic ${r.faol==='N'?'nof':''} ${r._kes&&r._kes.length?'kes':''}" style="width:${size}px;height:${size}px;background:${DAYCOL[r.day]}">${r._n||''}</div>`,iconSize:[size,size],iconAnchor:[size/2,size/2]})})
+      :L.circleMarker([r.lat,r.lon],{radius:big?7:(r._kes&&r._kes.length?7:5),color:r._kes&&r._kes.length?'#7a1fa2':(r.faol==='N'?'#b3261e':'#fff'),weight:r._kes&&r._kes.length?3:(r.faol==='N'?2.5:1),fillColor:DAYCOL[r.day],fillOpacity:.95});
     m.bindPopup(()=>popup(r),{maxWidth:320});m.on('click',()=>{state.sel=r.code+'|'+r.day;highlight();});
     m.addTo(gPts);markers.set(r.code+'|'+r.day,m);
   });
-  const lg=$('legend');if(lg){const ds=state.day?[DAYS[state.day-1]]:DAYS;lg.innerHTML=ds.map(x=>`<span><i style="background:${DAYCOL[x.d]}"></i>${x.l}</span>`).join('<br>')+`<br><span><i style="border:2px solid #b3261e"></i>nofaol</span>${NOSALDO?'':'<br><span>katta nuqta — qarzli</span>'}${state.day?'<br><span>raqam — marshrut tartibi</span>':''}`;}
+  const lg=$('legend');if(lg){const ds=state.day?[DAYS[state.day-1]]:DAYS;lg.innerHTML=ds.map(x=>`<span><i style="background:${DAYCOL[x.d]}"></i>${x.l}</span>`).join('<br>')+`<br><span><i style="border:2px solid #b3261e"></i>nofaol</span><br><span><i style="border:3px solid #7a1fa2"></i>kesishuv (boshqa agent ham)</span>${NOSALDO?'':'<br><span>katta nuqta — qarzli</span>'}${state.day?'<br><span>raqam — marshrut tartibi</span>':''}`;}
   if(fit){const pts=rows.map(r=>[r.lat,r.lon]);if(pts.length)map.fitBounds(pts,{padding:[30,30],maxZoom:15});}
 }
 function table(rows){
   const q=$('q').value.trim().toLowerCase();
   const list=rows.filter(r=>!q||r.code.toLowerCase().includes(q)||String(r.name).toLowerCase().includes(q));
   const rd=road&&road.key===key()?road:null;
-  $('tblTitle').textContent=`${state.agent||''} — ${state.day?DAYS[state.day-1].l:'butun hafta'} (${list.length})`;
+  $('tblTitle').textContent=`${state.agent||''} — ${state.day?DAYS[state.day-1].l:'butun hafta'}${state.kesOnly?' · faqat kesishganlar':''} (${list.length})`;
   if(!list.length){$('tbody').innerHTML='<tr><td colspan="10" class="empty">Visit topilmadi</td></tr>';return;}
-  $('tbody').innerHTML=list.map(r=>`<tr data-k="${esc(r.code)}|${r.day}" class="${state.sel===r.code+'|'+r.day?'sel':''}"><td class="num">${r._n||'—'}</td><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${DAYCOL[r.day]};margin-right:6px"></span>${DAYS[r.day-1].s}</td><td>${esc(r.code)}</td><td>${esc(r.name)}</td><td>${WK[r.wk]||esc(r.wk)}</td><td class="num">${r._prev!=null?fmt(r._prev,1):''}</td><td class="num">${rd&&r._n>1?fmt(rd.legs[r._n-2],1):''}</td>${NOSALDO?'':`<td class="num">${fmt(r.saldo)}</td>`}<td>${r.faol==='N'?'<span class="pill bad">Nofaol</span>':'<span class="pill ok">Faol</span>'}</td><td>${links(r)}</td></tr>`).join('');
+  $('tbody').innerHTML=list.map(r=>`<tr data-k="${esc(r.code)}|${r.day}" class="${state.sel===r.code+'|'+r.day?'sel':''}"><td class="num">${r._n||'—'}</td><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${DAYCOL[r.day]};margin-right:6px"></span>${DAYS[r.day-1].s}</td><td>${esc(r.code)}</td><td>${esc(r.name)}</td><td>${WK[r.wk]||esc(r.wk)}</td><td class="num">${r._prev!=null?fmt(r._prev,1):''}</td><td class="num">${rd&&r._n>1?fmt(rd.legs[r._n-2],1):''}</td>${NOSALDO?'':`<td class="num">${fmt(r.saldo)}</td>`}<td>${r.faol==='N'?'<span class="pill bad">Nofaol</span>':'<span class="pill ok">Faol</span>'}${r._kes&&r._kes.length?` <span class="pill kes" title="${esc(r._kes.map(x=>x.agent).join(', '))}">+${r._kes.map(x=>esc(x.kod)).join(', ')}</span>`:''}</td><td>${links(r)}</td></tr>`).join('');
   $('tbody').querySelectorAll('tr[data-k]').forEach(tr=>tr.onclick=e=>{if(e.target.tagName==='A')return;state.sel=tr.dataset.k;highlight();const m=markers.get(state.sel);if(m){map.setView(m.getLatLng(),Math.max(map.getZoom(),15));m.openPopup();}});
 }
 function highlight(){document.querySelectorAll('#tbody tr').forEach(tr=>tr.classList.toggle('sel',tr.dataset.k===state.sel));const tr=document.querySelector(`#tbody tr[data-k="${CSS.escape(state.sel||'')}"]`);if(tr)tr.scrollIntoView({block:'nearest'});}
-function render(fit){drawDays();const rows=current();stats(rows);table(rows);drawMap(fit);$('road').disabled=!state.day;}
+function render(fit){drawDays();drawMuammo();const rows=current();stats(rows);table(rows);drawMap(fit);$('road').disabled=!state.day;}
 async function roadCalc(){
   const rows=current().filter(r=>r.lat!=null);
   if(!state.day||rows.length<2)return;
@@ -254,9 +287,10 @@ async function roadCalc(){
   $('road').disabled=!state.day;
 }
 $('vil').onchange=e=>{state.vil=e.target.value;fillAgents();state.day=1;state.sel=null;render(true);};
-$('agent').onchange=e=>{state.agent=e.target.value;state.sel=null;render(true);};
+$('agent').onchange=e=>{state.agent=e.target.value;state.kesOnly=false;state.sel=null;render(true);};
 ['route','kmlab','others'].forEach(id=>$(id).onchange=()=>drawMap(false));
 $('q').oninput=()=>table(current());
+$('week').value=state.week;
 $('week').onchange=e=>{state.week=e.target.value;state.sel=null;render(true);};
 $('fit').onclick=()=>drawMap(true);
 $('road').onclick=roadCalc;
