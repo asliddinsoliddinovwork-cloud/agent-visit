@@ -175,8 +175,8 @@ function current(){ // kun tanlansa — marshrut tartibida
   return res;
 }
 const pset=s=>new Set(String(s||'').split(',').map(x=>x.trim()).filter(Boolean));
-function kesMap(){const m=new Map();ROWS.forEach(r=>{if(r.vil!==state.vil||!inWeek(r))return;const k=r.code+'|'+r.day;if(!m.has(k))m.set(k,[]);m.get(k).push(r);});return m;}
-function kes(r,m){const o=(m||kesMap()).get(r.code+'|'+r.day)||[];const seen=new Set();return o.filter(x=>x.agent!==r.agent&&!seen.has(x.kod)&&seen.add(x.kod)).map(x=>({kod:x.kod,agent:x.agent,loyiha:x.loyiha,bir:[...pset(x.loyiha)].some(p=>pset(r.loyiha).has(p))}));}
+const JUFT=(a,b)=>[["TM04", "TM08"]].some(p=>p.includes(a)&&p.includes(b)&&a!==b);function kesMap(){const m=new Map();ROWS.forEach(r=>{if(r.vil!==state.vil||!inWeek(r))return;const k=r.code+'|'+r.day;if(!m.has(k))m.set(k,[]);m.get(k).push(r);});return m;}
+function kes(r,m){const o=(m||kesMap()).get(r.code+'|'+r.day)||[];const seen=new Set();return o.filter(x=>x.agent!==r.agent&&!JUFT(r.kod,x.kod)&&!seen.has(x.kod)&&seen.add(x.kod)).map(x=>({kod:x.kod,agent:x.agent,loyiha:x.loyiha,bir:[...pset(x.loyiha)].some(p=>pset(r.loyiha).has(p))}));}
 function muammo(){ // tanlangan haftada viloyat agentlari: 15 dan kam kunlar va kesishuvlar
   const m=kesMap(),ag=new Map();
   ROWS.forEach(r=>{if(r.vil!==state.vil||!inWeek(r))return;if(!ag.has(r.agent))ag.set(r.agent,{a:r.agent,kod:r.kod,loyiha:r.loyiha,d:{},k:0,kb:0});const g=ag.get(r.agent);
