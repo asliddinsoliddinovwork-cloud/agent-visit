@@ -78,7 +78,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
 #muammo .ml{font-size:12px;color:var(--muted)}
 #muammo .mb{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
 @media (max-width:860px){.app{grid-template-columns:1fr;padding:10px 14px}#map{height:55vh}}
-.st-ic{width:26px;height:26px;border-radius:6px;background:#111;color:#fff;font:700 13px/26px sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}</style>
+.st-ic{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e11d48;color:#fff;font:800 14px/30px sans-serif;text-align:center;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.55)}.st-o{background:#64748b;opacity:.85}.st-lb{position:absolute;left:34px;top:4px;white-space:nowrap;background:#fff;color:#111;font:700 11px sans-serif;padding:2px 6px;border-radius:4px;border:1px solid #e11d48;box-shadow:0 1px 3px rgba(0,0,0,.3)}</style>
 </head>
 <body>
 <header>
@@ -129,6 +129,7 @@ const SRC="Andijon · 6 agent · 1185 visit · yangi hudud plan (04.01.2027 dan,
 const NOSALDO=true;
 const BACK="index.html";
 const STP=Object.fromEntries(D.a.map(x=>[x[1],x[4]||null]));const stOf=()=>{const p=STP[state.agent];return p?{lat:p[0],lon:p[1]}:null;};
+const ALLST=(()=>{const m=new Map();D.a.forEach(x=>{if(!x[4])return;const k=x[4].join(',');if(!m.has(k))m.set(k,{lat:x[4][0],lon:x[4][1],ag:[]});m.get(k).ag.push(x[3]);});return [...m.values()];})();
 const ROWS=D.v.map(([a,c,day,wk,t])=>{const A=D.a[a],C=D.c[c];return{vil:A[0],agent:A[1],loyiha:A[2],kod:A[3],code:C[0],name:C[1],lat:C[2],lon:C[3],saldo:C[4]||0,faol:C[5],hudud:C[6],distr:C[7],day,wk,t};});
 const DAYS=[{d:1,s:'Du',l:'Dushanba'},{d:2,s:'Se',l:'Seshanba'},{d:3,s:'Chor',l:'Chorshanba'},{d:4,s:'Pay',l:'Payshanba'},{d:5,s:'Ju',l:'Juma'},{d:6,s:'Sha',l:'Shanba'}];
 const DAYCOL={1:'#2f6fd6',2:'#d6492f',3:'#1f9a6b',4:'#9a4fd0',5:'#d99412',6:'#13a3b8'};
@@ -246,8 +247,10 @@ function drawMap(fit){
         L.tooltip({permanent:true,direction:'center',className:'km'+(rd?' road':'')}).setLatLng([(a.lat+b.lat)/2,(a.lon+b.lon)/2]).setContent(fmt(v,1)+' km').addTo(gKm);}
     }
   });
-  const S0=stOf();if(S0&&state.day){const f=rows.filter(r=>r.day===state.day)[0];
-    L.marker([S0.lat,S0.lon],{icon:L.divIcon({className:'',html:'<div class="st-ic">S</div>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:1000}).bindTooltip('Ish boshlash joyi').addTo(gPts);
+  const S0=stOf();ALLST.forEach(p=>{const me=S0&&p.lat===S0.lat&&p.lon===S0.lon;
+    L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:`<div class="st-ic${me?'':' st-o'}">S</div><div class="st-lb">Ish boshlash${ALLST.length>1?': '+p.ag.join(', '):''}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:me?2000:1500})
+      .bindTooltip('Ish boshlash joyi'+(ALLST.length>1?'<br>'+p.ag.join(', '):'')).addTo(gPts);});
+  if(S0&&state.day){const f=rows.filter(r=>r.day===state.day)[0];
     if(f&&$('route').checked&&!(rd&&rd.geo))L.polyline([[S0.lat,S0.lon],[f.lat,f.lon]],{color:DAYCOL[state.day],weight:2.5,opacity:.7,dashArray:'2 6'}).addTo(gRoute);
     if(f&&$('kmlab').checked&&(rd?rd.st:f._prev!=null))L.tooltip({permanent:true,direction:'center',className:'km'+(rd?' road':'')}).setLatLng([(S0.lat+f.lat)/2,(S0.lon+f.lon)/2]).setContent(fmt(rd?rd.legs[0]:f._prev,1)+' km').addTo(gKm);}
   rows.forEach(r=>{
@@ -257,8 +260,8 @@ function drawMap(fit){
     m.bindPopup(()=>popup(r),{maxWidth:320});m.on('click',()=>{state.sel=r.code+'|'+r.day;highlight();});
     m.addTo(gPts);markers.set(r.code+'|'+r.day,m);
   });
-  const lg=$('legend');if(lg){const ds=state.day?[DAYS[state.day-1]]:DAYS;lg.innerHTML=ds.map(x=>`<span><i style="background:${DAYCOL[x.d]}"></i>${x.l}</span>`).join('<br>')+`<br><span><i style="border:2px solid #b3261e"></i>nofaol</span><br><span><i style="border:3px solid #7a1fa2"></i>kesishuv (boshqa agent ham)</span>${NOSALDO?'':'<br><span>katta nuqta — qarzli</span>'}${state.day?'<br><span>raqam — marshrut tartibi</span>':''}`;}
-  if(fit){const pts=rows.map(r=>[r.lat,r.lon]);if(S0&&state.day&&pts.length)pts.push([S0.lat,S0.lon]);if(pts.length)map.fitBounds(pts,{padding:[30,30],maxZoom:15});}
+  const lg=$('legend');if(lg){const ds=state.day?[DAYS[state.day-1]]:DAYS;lg.innerHTML=ds.map(x=>`<span><i style="background:${DAYCOL[x.d]}"></i>${x.l}</span>`).join('<br>')+`<br><span><i style="background:#e11d48;border-radius:50%"></i>ish boshlash joyi (S)</span><br><span><i style="border:2px solid #b3261e"></i>nofaol</span><br><span><i style="border:3px solid #7a1fa2"></i>kesishuv (boshqa agent ham)</span>${NOSALDO?'':'<br><span>katta nuqta — qarzli</span>'}${state.day?'<br><span>raqam — marshrut tartibi</span>':''}`;}
+  if(fit){const pts=rows.map(r=>[r.lat,r.lon]);if(S0&&pts.length)pts.push([S0.lat,S0.lon]);if(pts.length)map.fitBounds(pts,{padding:[30,30],maxZoom:15});}
 }
 function table(rows){
   const q=$('q').value.trim().toLowerCase();
